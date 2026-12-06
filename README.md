@@ -1,6 +1,6 @@
-# Future Wrights Academy — Website
+# Future Wrights — Website
 
-Static HTML site for **Future Wrights Academy** — AI education for Grade 9–12 students.
+Static HTML site for **Future Wrights** — AI education for Grade 9–12 students.
 Headquartered in Toronto. Core team includes faculty affiliated with the University of
 Toronto and Toronto Metropolitan University, alongside AI practitioners from industry.
 
