@@ -114,6 +114,42 @@ Newsletter, contact, social, secondary nav.
 
 # Part B — Implementation Status & Decisions
 
+### Homepage — joyful, premium palette and texture (2026-12-09)
+
+- The client's latest direction uses four main brand colors for the homepage: midnight
+  navy `#0A1B3D`, FW gold `#F4B400`, cyan `#35C4D5`, and orchid magenta `#C64B9B`.
+  Lavender-gray `#E5E7F1`, soft white `#FCFBF8`, and slate `#525A73` support the palette as
+  neutrals. Indigo is no longer a separate UI token or brand accent; purple tones in
+  the existing illustration are tonal variation. This supersedes the earlier
+  three-color and lavender-surface rules. General Sans / Inter and button shape remain.
+- `styles/home.css` owns the homepage palette and layouts, replacing its inline style
+  block. Theme variables are scoped to `body.home`; other pages have not been migrated.
+- Hero: abstract navy/cyan color clouds with a restrained magenta edge and a
+  coarse, matte grain overlay with restrained contrast and 28% opacity, softened after
+  client feedback that the initial coarse treatment was too strong.
+  Student-work section uses navy/magenta with a restrained cyan glow.
+  `assets/images/fw-grain.svg` supplies the reusable texture on a decorative layer,
+  independently of foreground copy and controls.
+- Program details, FAQs and the mission/vision section use lavender-gray `#E5E7F1`
+  backgrounds and soft-white cards, replacing the earlier cream at the client’s request. The closing invitation uses a light atmosphere; the footer uses navy.
+  Gold continues to identify primary actions. Deep gold `#856000` and deep teal
+  `#07677C` provide readable colored text on light surfaces.
+- The Possibility Garden illustration sits beside the mission/vision content:
+  young makers cultivate geometric blooms, representing ideas and capabilities growing.
+  The page loads the updated abstract v2 as a lazy 1200×800 WebP; source PNGs and
+  generation prompts are retained. Lighthouse imagery is not part of the concept.
+- Editorial illustrations share faceless geometric characters, simplified sculptural
+  forms, restrained shading, the FW palette, and softened matte grain. The Garden's
+  characters now match the abstract Idea Workshop; detailed portrait characters are
+  superseded. Keep this visual language consistent in future graphics.
+- Mission/vision uses equal-width columns with shared top and bottom edges and no
+  extra inner width limit. The right column has two equal-height cards; the illustration
+  anchors the bottom of the left column. Below 900px the introduction and illustration
+  fill one row, followed by side-by-side cards; below 560px the cards stack naturally.
+- Existing program details, navigation, student video, real student photography, FAQs,
+  application links and newsletter behavior are retained. Mobile layouts stack the
+  content and illustration naturally; the existing reduced-motion rules still apply.
+
 ### March 2027 application entry (2026-11)
 
 - The Apply page uses the course page’s navy gradient and subtle grid: introduction and
