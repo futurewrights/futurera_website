@@ -18,8 +18,9 @@
 <link rel="stylesheet" href="styles/footer.css">
 <link rel="stylesheet" href="styles/brand.css">
 <link rel="stylesheet" href="styles/home.css">
+<link rel="stylesheet" href="styles/surfaces.css">
 </head>
-<body class="home">
+<body class="home fw-surface-light">
 
 <a class="skip-link" href="#main">Skip to main content</a>
 
@@ -58,17 +59,18 @@
 
   <div class="home-hero-intro">
 
-  <!-- HERO · textured FW atmosphere -->
-  <section class="fw-hero fw-atmosphere">
-    <div class="fw-hero__bg" aria-hidden="true">
-      <span class="orb orb--cyan"></span>
-      <span class="orb orb--magenta"></span>
+  <!-- HERO -->
+  <section class="fw-bg-navy fw-hero fw-surface-navy fw-grain">
+    <div class="fw-hero__media">
+      <img class="fw-hero__bgimg" src="assets/images/home_page_hero.jpeg"
+           width="6000" height="4000" fetchpriority="high"
+           alt="A student building a project on a laptop during a Future Wrights AI bootcamp">
+      <div class="fw-hero__scrim" aria-hidden="true"></div>
     </div>
-    <div class="fw-hero__scrim" aria-hidden="true"></div>
     <div class="container fw-hero__inner">
       <div class="fw-hero__copy">
-        <span class="fw-eyebrow">AI education for students in Grades 8–12<span class="fw-eyebrow__loc"> &middot; Toronto</span></span>
-        <h1 class="fw-hero__title">Developing human capability<br>for the <span class="grad">AI era.</span></h1>
+        <span class="fw-eyebrow"><span>AI education for students in Grades 8–12<span class="fw-eyebrow__loc"> &middot; Toronto</span></span></span>
+        <h1 class="fw-hero__title">Developing human capability<br>for the AI era.</h1>
         <p class="fw-hero__lede">Your child learns to work thoughtfully with AI through meaningful projects and practical challenges. Guided by university educators and industry mentors, they explore ideas, make decisions, evaluate results and take responsibility for their work.</p>
         <div class="fw-hero__cta">
           <a class="btn btn-primary" href="pages/bootcamp-march-2027.html">Explore March Break 2027</a>
@@ -77,26 +79,9 @@
       </div>
     </div>
   </section>
-  <script>
-    /* Hero parallax — subtle, pointer-driven; disabled for reduced motion */
-    (function () {
-      var hero = document.querySelector('.fw-hero');
-      if (!hero || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-      var bg = hero.querySelector('.fw-hero__bg');
-      hero.addEventListener('pointermove', function (e) {
-        var r = hero.getBoundingClientRect();
-        var x = (e.clientX - r.left) / r.width - 0.5;
-        var y = (e.clientY - r.top) / r.height - 0.5;
-        if (bg) bg.style.transform = 'translate(' + (x * -26) + 'px,' + (y * -22) + 'px)';
-      });
-      hero.addEventListener('pointerleave', function () {
-        if (bg) bg.style.transform = '';
-      });
-    })();
-  </script>
 
   <!-- TICKER / TRUST -->
-  <section class="ticker" aria-label="Trust strip">
+  <section class="fw-grain fw-bg-navy ticker fw-surface-navy" aria-label="Trust strip">
     <div class="container">
       <div class="ticker-row">
         <span class="ticker-item">
@@ -105,11 +90,11 @@
         </span>
         <span class="ticker-item">
           <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/><path d="M12 15l-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/><path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0"/><path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"/></svg>
-          <strong>Real projects</strong>, hands-on
+          <span><strong>Real projects</strong>, hands-on</span>
         </span>
         <span class="ticker-item">
           <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
-          <strong>Small cohorts</strong>, mentor-led
+          <span><strong>Small cohorts</strong>, mentor-led</span>
         </span>
       </div>
     </div>
@@ -134,7 +119,7 @@
   </script>
 
   <!-- UPCOMING PROGRAM -->
-  <section class="next-program" id="programs" aria-labelledby="next-program-title">
+  <section class="fw-grain fw-bg-sand next-program fw-surface-sand" id="programs" aria-labelledby="next-program-title">
     <div class="container next-program__grid">
       <div class="next-program__copy">
         <span class="eyebrow gold">Upcoming program</span>
@@ -156,7 +141,7 @@
   <div class="hero-edge" aria-hidden="true"></div>
 
   <!-- WHY IT MATTERS -->
-  <section class="section section--alt" id="why">
+  <section class="fw-grain fw-bg-cream section section--alt fw-surface-light" id="why">
     <div class="container">
       <div class="section-head reveal">
         <span class="eyebrow gold">Why it matters</span>
@@ -197,7 +182,7 @@
   </div>
 
   <!-- MISSION & VISION -->
-  <section class="section" id="about">
+  <section class="fw-grain fw-bg-sand section fw-surface-light" id="about">
     <div class="container">
       <div class="vm-wrap reveal">
         <div class="vm-intro section-head">
@@ -210,7 +195,7 @@
         </div>
 
         <div class="vm-cards">
-          <article class="vm-card vm-card--vision">
+          <article class="vm-card vm-card--vision fw-surface-light">
             <div class="vm-card__top">
               <span class="vm-badge vm-badge--gold">Our vision</span>
               <span class="vm-card__ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m10.065 12.493-6.18 1.318a.934.934 0 0 1-1.108-.702l-.537-2.15a1.07 1.07 0 0 1 .691-1.265l13.504-4.44"/><path d="m13.56 11.747 4.332-.924"/><path d="m16 21-3.105-6.21"/><path d="M16.485 5.94a2 2 0 0 1 1.455-2.425l1.09-.272a1 1 0 0 1 1.212.727l1.515 6.06a1 1 0 0 1-.727 1.213l-1.09.272a2 2 0 0 1-2.425-1.455z"/><path d="m6.158 8.633 1.114 4.456"/><path d="m8 21 3.105-6.21"/><circle cx="12" cy="21" r="1"/></svg></span>
@@ -219,7 +204,7 @@
             <p>We envision a future where every student is AI-fluent—confident, curious, and equipped to create meaningful value in whatever field they choose.</p>
           </article>
 
-          <article class="vm-card vm-card--mission">
+          <article class="vm-card vm-card--mission fw-surface-light">
             <div class="vm-card__top">
               <span class="vm-badge vm-badge--cyan">Our mission</span>
               <span class="vm-card__ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21v-9M12 16C5 16 3 12 3 6c6 0 9 3 9 8M12 12c0-6 3-9 9-9 0 6-3 9-9 9"/></svg></span>
@@ -235,7 +220,7 @@
   <!-- Student work and parent FAQs share the warm neutral surface. -->
   <div class="summer-faq-wrap">
   <!-- SUMMER 2026 HIGHLIGHTS -->
-  <section class="summer-feature fw-atmosphere" aria-labelledby="summer-highlights-title">
+  <section class="fw-grain fw-bg-magenta summer-feature fw-surface-magenta" aria-labelledby="summer-highlights-title">
     <div class="container">
       <div class="section-head reveal">
         <span class="eyebrow gold">REAL STUDENT WORK &middot; SUMMER 2026</span>
@@ -255,7 +240,7 @@
           <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
         </button>
       </div>
-      <div class="summer-showcase-card reveal">
+      <div class="summer-showcase-card reveal fw-surface-light">
         <div>
           <span class="eyebrow">SUMMER 2026</span>
           <h2>See our students at work</h2>
@@ -272,7 +257,7 @@
     </div>
   </section>
   <!-- FAQ -->
-  <section class="section section--alt" id="faq">
+  <section class="fw-grain fw-bg-cream section section--alt fw-surface-sand" id="faq">
     <div class="container">
       <div class="section-head reveal">
         <span class="eyebrow gold">Parent FAQs</span>
@@ -349,8 +334,8 @@
   </div>
 
   <!-- FINAL CTA BANNER -->
-  <section class="cta-banner-section">
-    <div class="cta-banner fw-atmosphere">
+  <section class="fw-grain fw-bg-sand cta-banner-section fw-surface-light">
+    <div class="cta-banner fw-surface-light">
       <div class="cta-banner__inner">
         <div class="cta-banner__panel">
           <h2 class="cta-banner__title">
@@ -377,7 +362,7 @@
 </main>
 
 <!-- NEWSLETTER STRIP -->
-<section class="newsletter-strip" aria-labelledby="newsletter-title">
+<section class="fw-grain fw-bg-sand newsletter-strip fw-surface-sand" aria-labelledby="newsletter-title">
   <div class="container">
     <div class="newsletter-grid">
       <div class="newsletter-text">
@@ -392,7 +377,7 @@
   </div>
 </section>
 
-<footer class="site">
+<footer class="fw-grain fw-bg-navy site fw-surface-navy">
   <div class="container">
     <div class="foot-grid">
       <div class="foot-brand">
@@ -473,18 +458,6 @@
     });
   })();
 
-  // Sticky header border on scroll
-  (function () {
-    var hdr = document.getElementById('siteHeader');
-    if (!hdr) return;
-    function onScroll() {
-      if (window.scrollY > 8) hdr.classList.add('scrolled');
-      else hdr.classList.remove('scrolled');
-    }
-    window.addEventListener('scroll', onScroll, { passive: true });
-    onScroll();
-  })();
-
   // Reveal on scroll (once)
   (function () {
     if (!('IntersectionObserver' in window)) {
@@ -545,5 +518,6 @@
 </script>
 
   <script src="scripts/newsletter.js" defer></script>
+<script src="scripts/header-scroll.js" defer></script>
 </body>
 </html>

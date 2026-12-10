@@ -114,11 +114,53 @@ Newsletter, contact, social, secondary nav.
 
 # Part B — Implementation Status & Decisions
 
+### Homepage-only updates (2026-12-09)
+
+- The homepage hero serves the original bootcamp photograph
+  (`home_page_hero.jpeg`) at every viewport. On mobile the photo appears above
+  the copy. The header scroll behavior is in `scripts/header-scroll.js`.
+- The hero has the shared grain overlay at .10 opacity on desktop and .08 on
+  mobile. Its dark scrim protects text contrast.
+- Homepage section surfaces follow navy hero and ticker, sand program details,
+  cream Why section, sand About section, magenta Summer showcase, cream FAQ,
+  sand closing invitation and newsletter, and navy footer.
+- The homepage uses one 256×256 coarser WebP grain tile at
+  `assets/images/fw-grain.webp` (22,272 bytes). The tile sits behind content.
+  The old SVG source was restored with the other non-home files and is unused.
+- All secondary pages and the shared `styles/site.css` are restored to the
+  committed version. `styles/surfaces.css` is loaded only by the homepage.
+
+### Homepage — warm surface brief (2026-12-09)
+
+- The latest attached brief is applied to the homepage only, as explicitly requested
+  in chat. Other pages and shared `site.css`, `brand.css`, and `footer.css` are unchanged.
+- `styles/home.css` defines the new tokens once in `:root`, with homepage-scoped aliases
+  for shared components. Cream `#FFFEF8` and sand `#F4F1E8` replace the homepage's cool
+  lavender and off-white. Navy remains `#0A1B3D`; gold remains `#F4B400` with `#E0A500`
+  hover, `#856000` small text, and `#B07D00` large display emphasis.
+- Reusable navy, magenta, light and sand surface classes provide foreground and texture
+  roles. Hero, trust strip and footer are navy. Summer 2026 proof is the one magenta
+  section, using the prescribed berry/violet/plum gradients and midnight-to-indigo
+  foundation. Program details, the vision illustration, closing invitation and newsletter use sand;
+  the FAQ uses cream. Keeping the final CTA light is a deliberate choice.
+- Teal is limited to small accents on light surfaces; dark surfaces have no teal glow
+  or teal text. Headings use General Sans and retain all previous sizes. Body/UI is Inter.
+- Cards, illustrations and the showcase action have solid cream backing and a shared
+  corner-radius token. Existing abstract artwork and authentic proof imagery remain.
+- Hero location spacing and the two trust-strip comma gaps are fixed. Aside from those
+  small fixes, copy, links, section structure, video, forms and responsive sizes remain.
+- Verification: homepage CSS has no literal hex/RGB colors outside `:root`; legacy shared
+  styles retain their existing literals to avoid changing other pages. Token text pairs
+  pass AA (large display gold uses the large-text threshold). Sampling 40,401 points of
+  the magenta gradient, including worst-case grain, gives minimum body contrast 7.07:1;
+  a conservative navy glow bound gives 8.57:1. Browser and native preview were unavailable:
+  375/768/1440px responsive rules were reviewed, but rendered viewport checks remain pending.
+
 ### Homepage — joyful, premium palette and texture (2026-12-09)
 
 - The client's latest direction uses four main brand colors for the homepage: midnight
   navy `#0A1B3D`, FW gold `#F4B400`, cyan `#35C4D5`, and orchid magenta `#C64B9B`.
-  Lavender-gray `#E5E7F1`, soft white `#FCFBF8`, and slate `#525A73` support the palette as
+  The former cool section shades and slate `#525A73` supported the palette as
   neutrals. Indigo is no longer a separate UI token or brand accent; purple tones in
   the existing illustration are tonal variation. This supersedes the earlier
   three-color and lavender-surface rules. General Sans / Inter and button shape remain.
@@ -130,7 +172,7 @@ Newsletter, contact, social, secondary nav.
   Student-work section uses navy/magenta with a restrained cyan glow.
   `assets/images/fw-grain.svg` supplies the reusable texture on a decorative layer,
   independently of foreground copy and controls.
-- Program details, FAQs and the mission/vision section use lavender-gray `#E5E7F1`
+- Program details, FAQs and the mission/vision section formerly used a cool lavender-gray
   backgrounds and soft-white cards, replacing the earlier cream at the client’s request. The closing invitation uses a light atmosphere; the footer uses navy.
   Gold continues to identify primary actions. Deep gold `#856000` and deep teal
   `#07677C` provide readable colored text on light surfaces.
