@@ -72,8 +72,6 @@
 .march-page .completion-copy p,
 .march-page .day-row__body p,
 .march-page .instructor-info p { color: var(--fw-ink-muted); }
-.march-page .section-head p a,
-.march-page .faq-item .answer a { color: var(--fw-teal); }
 .march-page .lab-section .eyebrow.gold { color: var(--fw-gold-text); }
 .march-page .team-link-actions .btn-ghost {
   --secondary-text: var(--fw-navy);

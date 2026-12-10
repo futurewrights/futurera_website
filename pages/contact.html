@@ -23,7 +23,7 @@
 
 <a class="skip-link" href="#main">Skip to main content</a>
 
-<header class="site scrolled" id="siteHeader">
+<header class="site site--over-hero" id="siteHeader">
   <div class="container nav">
     <a class="brand-link" href="../index.html" aria-label="Future Wrights home">
       <span class="brand-logo"><img src="../assets/images/fw-logo.png" alt="Future Wrights" /></span>
@@ -67,6 +67,9 @@
   <section class="contact-section fw-bg-cream fw-grain">
     <div class="container">
       <div class="contact-wrap">
+        <div class="contact-form-header" aria-hidden="true">
+          <span class="brand-logo"><img src="../assets/images/fw-logo.png" alt=""></span>
+        </div>
 
         <!--
           Google Forms embed. To swap forms, replace the src URL below
@@ -76,7 +79,8 @@
               (removes Google account switcher bar at top of iframe)
             - Restrict to users in domain: Off
             - Send email notifications for new responses: On
-            - Theme color: #F4B400 · Header image: Future Wrights logo
+            - Theme color: #F4B400 · Header image: assets/images/fw-contact-form-header.png
+              Once applied in Forms, remove the matching header above the iframe.
             - Confirmation message: "Thanks. We'll reply within two business days."
         -->
         <div class="contact-form-embed">
@@ -205,5 +209,6 @@
 </script>
 
   <script src="../scripts/newsletter.js" defer></script>
+<script src="../scripts/header-scroll.js" defer></script>
 </body>
 </html>

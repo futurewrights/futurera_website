@@ -6,21 +6,37 @@
   <title>Student Showcase | Future Wrights</title>
   <meta name="description" content="Explore projects designed, built, and launched by Future Wrights students during the Summer 2026 AI Bootcamp." />
   <link rel="icon" type="image/png" href="../assets/images/fw_favicon.png" />
+  <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=general-sans@500,600,700&amp;display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap">
   <link rel="stylesheet" href="../styles/site.css" />
   <style>
-    .builder-hero { position: relative; overflow: hidden; padding: clamp(72px, 9vw, 118px) 0 54px; background: #fff; }
-    .builder-hero__grid { position:relative; z-index:1; max-width:1120px; margin:auto; }
-    .builder-hero .eyebrow { color:var(--gold-ink); }
-    .builder-hero h1 { margin:0; font-size:clamp(44px,6vw,76px); line-height:1.04; letter-spacing:-3px; color:var(--navy); }
-    .builder-hero__lede { max-width:650px; margin:var(--sp-3) 0 0; color:var(--ink-muted); font-size:19px; line-height:1.55; }
+    .student-showcase main, .reflection-modal {
+      --navy: var(--fw-navy);
+      --line: var(--fw-card-border);
+      --ink: var(--fw-navy);
+      --ink-muted: var(--fw-ink-muted);
+      --surface-2: var(--fw-sand);
+      --brand-accent: var(--fw-gold);
+      --brand-deep: var(--fw-navy);
+      --gold-ink: var(--fw-gold-text);
+    }
+    .student-showcase :is(h1, h2, h3, h4), .project-card__meta strong {
+      font-family: var(--fw-font-heading);
+    }
+    .builder-hero { padding: clamp(64px, 7vw, 96px) 0; }
+    .builder-hero__grid > div { max-width: 1120px; margin-inline: auto; }
+    .builder-hero .eyebrow { display: inline-flex; align-items: center; gap: 8px; color: var(--fw-gold); font-size: 12px; }
+    .builder-hero .eyebrow::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+    .builder-hero h1 { margin: 0; font-size: clamp(38px, 5.2vw, 68px); line-height: 1.08; letter-spacing: -.035em; color: var(--fw-cream); }
+    .builder-hero__lede { max-width: 650px; margin: var(--sp-3) 0 0; color: rgba(255,254,248,.85); font-size: clamp(16px, 1.4vw, 19px); line-height: 1.6; }
     .builder-stats { display:flex; gap:clamp(20px,4vw,56px); margin-top:var(--sp-5); }
     .builder-stat { display:flex; align-items:center; gap:12px; color:var(--navy); }
     .builder-stat__icon { width:52px; height:52px; display:grid; place-items:center; border-radius:14px; background:#fff5dd; color:var(--navy); }
     .builder-stat__icon svg { width:26px; height:26px; }
     .builder-stat strong { display:block; font-size:23px; line-height:1; } .builder-stat span { display:block; margin-top:5px; color:var(--ink-muted); font-size:13px; font-weight:600; }
-    .projects-section { padding:var(--sp-5) 0 var(--sp-7); border-top:1px solid var(--line); background:#fbfcfe; }
-    .projects-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:var(--sp-4); max-width:1120px; margin:auto; }
-    .project-card { overflow:hidden; border:1px solid var(--line); border-radius:14px; background:#fff; box-shadow:0 4px 12px rgba(10,17,40,.05); transition:transform var(--dur-micro) var(--ease-out),box-shadow var(--dur-micro) var(--ease-out); }
+    .projects-section { padding:var(--sp-5) 0 var(--sp-7); }
+    .projects-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%, 18rem),1fr)); gap:var(--sp-4); max-width:1120px; margin:auto; }
+    .project-card { overflow:hidden; border:1px solid var(--line); border-radius:var(--fw-card-radius); background:var(--fw-cream); box-shadow:0 4px 12px rgba(10,17,40,.05); transition:transform var(--dur-micro) var(--ease-out),box-shadow var(--dur-micro) var(--ease-out); }
     .project-card:hover { transform:translateY(-4px); box-shadow:0 14px 28px rgba(10,17,40,.12); }
     .project-card[data-project-link] { cursor:pointer; }
     .project-card[data-project-link]:focus-visible { outline:3px solid var(--brand-accent); outline-offset:3px; }
@@ -28,8 +44,8 @@
     .project-card--flippable:hover { box-shadow:none; }
     .project-card__flip { display:grid; width:100%; transform-style:preserve-3d; transition:transform 620ms var(--ease-out); }
     .project-card--flippable.is-flipped .project-card__flip { transform:rotateY(180deg); }
-    .project-card__face { grid-area:1 / 1; width:100%; min-width:0; box-sizing:border-box; overflow:hidden; border:1px solid var(--line); border-radius:14px; background:#fff; box-shadow:0 4px 12px rgba(10,17,40,.05); backface-visibility:hidden; }
-    .project-card__face--back { display:flex; flex-direction:column; padding:24px; border:1px solid var(--navy); background:#fff; color:var(--navy); transform:rotateY(180deg); pointer-events:none; }
+    .project-card__face { grid-area:1 / 1; width:100%; min-width:0; box-sizing:border-box; overflow:hidden; border:1px solid var(--line); border-radius:var(--fw-card-radius); background:var(--fw-cream); box-shadow:0 4px 12px rgba(10,17,40,.05); backface-visibility:hidden; }
+    .project-card__face--back { display:flex; flex-direction:column; padding:24px; color:var(--navy); transform:rotateY(180deg); pointer-events:none; }
     .project-card--flippable.is-flipped .project-card__face--front { pointer-events:none; }
     .project-card--flippable.is-flipped .project-card__face--back { pointer-events:auto; }
     .project-card__reflection-header { display:flex; align-items:center; justify-content:space-between; gap:12px; }
@@ -39,11 +55,23 @@
     .project-card__reflection-note:hover, .project-card__reflection-note:focus-visible { outline:3px solid var(--brand-accent); outline-offset:3px; }
     .project-card__reflection-quote { margin:18px 4px 0; font-size:15px; line-height:1.4; font-weight:600; }
     .project-card__reflection-author { display:none; }
-    .project-card--flippable .project-card__body { display:grid; grid-template-columns:64px minmax(0,1fr) auto; column-gap:10px; row-gap:24px; align-items:center; }
-    .project-card--flippable .student-avatar { grid-column:1; grid-row:1; }
-    .project-card--flippable .project-card__meta { grid-column:2; grid-row:1; }
-    .project-card--flippable .project-card__link { grid-column:3; grid-row:2; }
-    .reflection-toggle { display:inline-flex; align-items:center; gap:6px; grid-column:1 / span 2; grid-row:2; margin:0; padding:0; border:0; background:transparent; color:var(--brand-deep); font:inherit; font-size:13px; font-weight:800; cursor:pointer; text-align:left; transition:color var(--dur-micro) var(--ease-out),text-decoration-color var(--dur-micro) var(--ease-out); }
+    .project-card__body {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr);
+      gap: 16px 12px;
+      align-items: center;
+      padding: 16px;
+    }
+    .project-card__actions {
+      grid-column: 1 / -1;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .project-card__actions .project-card__link { margin-inline-start: auto; }
+    .reflection-toggle { display:inline-flex; align-items:center; gap:6px; margin:0; padding:0; border:0; background:transparent; color:var(--brand-deep); font:inherit; font-size:13px; font-weight:800; cursor:pointer; text-align:left; transition:color var(--dur-micro) var(--ease-out),text-decoration-color var(--dur-micro) var(--ease-out); }
     .reflection-toggle svg { width:14px; height:14px; flex:0 0 auto; }
     .reflection-toggle:not(.reflection-toggle--back):hover, .reflection-toggle:not(.reflection-toggle--back):focus-visible { color:var(--gold-ink); text-decoration:underline; text-decoration-color:var(--brand-accent); text-decoration-thickness:2px; text-underline-offset:4px; }
     .reflection-toggle--back { flex:0 0 auto; margin:0; color:var(--navy); font-size:13px; line-height:1; }
@@ -63,18 +91,30 @@
     .project-preview::before { content:"Future Wrights"; position:absolute; top:10px; left:12px; font-size:8px; font-weight:800; letter-spacing:.06em; opacity:.8; } .project-preview h2 { position:relative; margin:0; font-size:22px; line-height:1.05; letter-spacing:-1px; } .project-preview p { position:relative; margin:5px 0 0; font-size:11px; opacity:.8; }
     .project-preview--image { padding:0; } .project-preview--image::before { display:none; } .project-preview--image img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
     .project-preview--space { background:radial-gradient(circle at 20% 24%,#b280ff 0 4%,transparent 5%),linear-gradient(135deg,#170040,#4a158c); } .project-preview--jungle { background:linear-gradient(135deg,#0a3e36,#3e7c3d); } .project-preview--neon { background:radial-gradient(circle at 75% 75%,#22d3ee 0 5%,transparent 6%),linear-gradient(135deg,#020b23,#12265e); } .project-preview--city { background:linear-gradient(135deg,#261050,#8b2677); } .project-preview--ocean { background:linear-gradient(135deg,#082a6a,#00a8c9); } .project-preview--mint { background:linear-gradient(135deg,#bcf5ea,#45caa6); color:var(--navy); } .project-preview--mountain { background:linear-gradient(135deg,#0e478f,#79b5ee); } .project-preview--game { background:linear-gradient(135deg,#040919,#102a3f); } .project-preview--lilac { background:linear-gradient(135deg,#f6f4ff,#bfb4ff); color:var(--navy); } .project-preview--rocket { background:linear-gradient(135deg,#0b042c,#3b146c); } .project-preview--blue { background:linear-gradient(135deg,#0d3f87,#248ed1); }
-    .project-card__body { display:flex; align-items:center; gap:10px; padding:12px; } .student-avatar { width:64px; height:64px; display:grid; place-items:center; flex:0 0 auto; overflow:hidden; border-radius:50%; background:var(--surface-2); color:var(--navy); font-size:15px; font-weight:800; } .student-avatar img { width:100%; height:100%; object-fit:cover; } .student-avatar__image--arwin { object-position:center 23%; } .project-card__meta { min-width:0; flex:1; } .project-card__meta strong { display:block; font-size:15px; color:var(--navy); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; } .project-card__meta span { display:block; margin-top:3px; color:var(--ink-muted); font-size:12px; } .project-card__link { color:var(--navy); font-size:13px; font-weight:800; white-space:nowrap; text-decoration-color:transparent; text-underline-offset:4px; transition:text-decoration-color var(--dur-micro) var(--ease-out); } .project-card__link:hover, .project-card__link:focus-visible { text-decoration:underline; text-decoration-color:var(--brand-accent); text-decoration-thickness:2px; }
+    .student-avatar { width:64px; height:64px; display:grid; place-items:center; flex:0 0 auto; overflow:hidden; border-radius:50%; background:var(--surface-2); color:var(--navy); font-size:15px; font-weight:800; } .student-avatar img { width:100%; height:100%; object-fit:cover; } .student-avatar__image--arwin { object-position:center 23%; } .project-card__meta { min-width:0; flex:1; } .project-card__meta strong { display:block; font-size:15px; color:var(--navy); overflow-wrap:break-word; } .project-card__meta span { display:block; white-space:nowrap; margin-top:3px; color:var(--ink-muted); font-size:12px; } .project-card__link { color:var(--navy); font-size:13px; font-weight:800; white-space:nowrap; text-decoration-color:transparent; text-underline-offset:4px; transition:text-decoration-color var(--dur-micro) var(--ease-out); } .project-card__link:hover, .project-card__link:focus-visible { text-decoration:underline; text-decoration-color:var(--brand-accent); text-decoration-thickness:2px; }
     .showcase-note { max-width:720px; margin:var(--sp-6) auto 0; padding:14px 20px; border-radius:12px; background:#fff7e7; color:var(--navy); text-align:center; font-size:15px; font-weight:600; }
-    @media (max-width:700px) { .builder-stats { flex-wrap:wrap; } .projects-grid { grid-template-columns:repeat(2,1fr); } }
-    @media (max-width:430px) { .projects-grid { grid-template-columns:1fr; } .builder-stat { width:100%; } }
+    @media (max-width:700px) { .builder-stats { flex-wrap:wrap; } }
+    @media (max-width:430px) { .builder-stat { width:100%; } }
+    .student-showcase .cta-banner .btn.btn-ghost {
+      --secondary-text: var(--fw-cream);
+      --secondary-active-text: var(--fw-cream);
+      --secondary-border: rgba(255,254,248,.4);
+    }
+    .student-showcase .cta-banner .btn.btn-ghost:is(:hover, :focus-visible, :active) {
+      background: rgba(255,254,248,.1);
+      box-shadow: 0 0 0 1px var(--fw-cream);
+    }
+    @media (max-width: 768px) {
+      .student-showcase .fw-cta-motif::before { content: none; }
+    }
   </style>
 <link rel="stylesheet" href="../styles/footer.css">
 <link rel="stylesheet" href="../styles/brand.css">
 <link rel="stylesheet" href="../styles/surfaces.css">
 </head>
-<body>
+<body class="student-showcase">
 <a class="skip-link" href="#projects">Skip to projects</a>
-<header class="site scrolled" id="siteHeader">
+<header class="site site--over-hero" id="siteHeader">
   <div class="container nav">
     <a class="brand-link" href="../index.html" aria-label="Future Wrights home"><span class="brand-logo"><img src="../assets/images/fw-logo.png" alt="Future Wrights" /></span></a>
     <nav class="primary" id="primaryNav" aria-label="Primary">
@@ -93,28 +133,28 @@
   </div>
 </header>
 <main>
-  <section class="builder-hero">
+  <section class="builder-hero fw-bg-navy fw-grain">
     <div class="container builder-hero__grid">
       <div><span class="eyebrow">Student Showcase</span><h1>Meet the builders</h1><p class="builder-hero__lede">Explore a selection of Project Hubs created during the bootcamp, showcasing how students turned their ideas into projects they designed, built, and launched.</p>
       </div>
     </div>
   </section>
-  <section class="projects-section" id="projects"><div class="container">
+  <section class="projects-section fw-bg-sand fw-grain" id="projects"><div class="container">
     <div class="projects-grid" id="projectsGrid">
-      <article class="project-card project-card--flippable" data-name="Arsha A."><div class="project-card__flip"><div class="project-card__face project-card__face--front"><div class="project-preview project-preview--image"><img src="../assets/summer-2026/projects/arsha.jpg" alt="Arsha A.'s Project Hub homepage" loading="lazy"></div><div class="project-card__body"><span class="student-avatar"><img src="../assets/summer-2026/students-pic/arsha.JPG" alt="Arsha A." loading="lazy"></span><div class="project-card__meta"><strong>Arsha A.</strong><span>Project Hub</span></div><a class="project-card__link" href="https://my-home-page-wine.vercel.app/" target="_blank" rel="noopener">View Project Hub ↗</a><button class="reflection-toggle" type="button" data-reflection-toggle aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11.5a7.5 7.5 0 0 1-11.1 6.6L4 20l1.9-4.5A7.5 7.5 0 1 1 20 11.5z"/><path d="M8.5 11.5h.01M12 11.5h.01M15.5 11.5h.01"/></svg>Read reflection</button></div></div><div class="project-card__face project-card__face--back"><div class="project-card__reflection-header"><p class="project-card__reflection-eyebrow">ARSHA'S REFLECTION</p></div><p class="project-card__reflection-quote">“Sometimes it did not feel like a class because of how friendly everyone was.”</p><button class="project-card__reflection-note" type="button" data-note-open aria-label="View Arsha A.'s handwritten reflection"><img src="../assets/summer-2026/students-note/arsha-note.png" alt="Arsha A.'s handwritten reflection"></button><div class="project-card__reflection-actions"><button class="project-card__reflection-link" type="button" data-note-open>View full note</button><button class="reflection-toggle reflection-toggle--back" type="button" data-reflection-toggle aria-label="Back to project" aria-pressed="false" tabindex="-1">↻ Project</button></div></div></div></article>
-      <article class="project-card" data-name="Towheed B."><div class="project-preview project-preview--image"><img src="../assets/summer-2026/projects/towheed-pro.jpg" alt="Towheed B.'s Project Hub homepage" loading="lazy"></div><div class="project-card__body"><span class="student-avatar"><img src="../assets/summer-2026/students-pic/towheed.jpeg" alt="Towheed B." loading="lazy"></span><div class="project-card__meta"><strong>Towheed B.</strong><span>Project Hub</span></div><a class="project-card__link" href="https://my-home-page-henna.vercel.app/" target="_blank" rel="noopener">View Project Hub ↗</a></div></article>
-      <article class="project-card" data-name="Nilo Z."><div class="project-preview project-preview--image"><img src="../assets/summer-2026/projects/nilo.png" alt="Nilo Z.'s Project Hub homepage" loading="lazy"></div><div class="project-card__body"><span class="student-avatar"><img src="../assets/summer-2026/students-pic/nilo.jpeg" alt="Nilo Z." loading="lazy"></span><div class="project-card__meta"><strong>Nilo Z.</strong><span>Project Hub</span></div><a class="project-card__link" href="https://my-home-page-kappa.vercel.app" target="_blank" rel="noopener">View Project Hub ↗</a></div></article>
-      <article class="project-card" data-name="Artin K."><div class="project-preview project-preview--image"><img src="../assets/summer-2026/projects/artin-pro.jpg" alt="Artin K.'s Project Hub homepage" loading="lazy"></div><div class="project-card__body"><span class="student-avatar"><img src="../assets/summer-2026/students-pic/artin.jpeg" alt="Artin K." loading="lazy"></span><div class="project-card__meta"><strong>Artin K.</strong><span>Project Hub</span></div><a class="project-card__link" href="https://my-home-page-coral.vercel.app/" target="_blank" rel="noopener">View Project Hub ↗</a></div></article>
-      <article class="project-card" data-name="Arwin F."><div class="project-preview project-preview--image"><img src="../assets/summer-2026/projects/arwin-pro.png" alt="Arwin F.'s Project Hub homepage" loading="lazy"></div><div class="project-card__body"><span class="student-avatar"><img class="student-avatar__image--arwin" src="../assets/summer-2026/students-pic/arwin.JPG" alt="Arwin F." loading="lazy"></span><div class="project-card__meta"><strong>Arwin F.</strong><span>Project Hub</span></div><a class="project-card__link" href="https://my-home-page-alru.vercel.app/" target="_blank" rel="noopener">View Project Hub ↗</a></div></article>
-      <article class="project-card" data-name="Ghazal M."><div class="project-preview project-preview--image"><img src="../assets/summer-2026/projects/ghazal-pro.jpg" alt="Ghazal M.'s Project Hub homepage" loading="lazy"></div><div class="project-card__body"><span class="student-avatar"><img src="../assets/summer-2026/students-pic/ghazal.jpeg" alt="Ghazal M." loading="lazy"></span><div class="project-card__meta"><strong>Ghazal M.</strong><span>Project Hub</span></div><a class="project-card__link" href="https://my-home-page-phi.vercel.app" target="_blank" rel="noopener">View Project Hub ↗</a></div></article>
-      <article class="project-card" data-name="Paria S."><div class="project-preview project-preview--image"><img src="../assets/summer-2026/projects/paria.png" alt="Paria S.'s Project Hub homepage" loading="lazy"></div><div class="project-card__body"><span class="student-avatar"><img src="../assets/summer-2026/students-pic/paria.JPG" alt="Paria S." loading="lazy"></span><div class="project-card__meta"><strong>Paria S.</strong><span>Project Hub</span></div><a class="project-card__link" href="https://my-home-page-sepia.vercel.app" target="_blank" rel="noopener">View Project Hub ↗</a></div></article>
-      <article class="project-card" data-name="Radean K."><div class="project-preview project-preview--image"><img src="../assets/summer-2026/projects/radean.jpg" alt="Radean K.'s Project Hub homepage" loading="lazy"></div><div class="project-card__body"><span class="student-avatar"><img src="../assets/summer-2026/students-pic/radean.jpeg" alt="Radean K." loading="lazy"></span><div class="project-card__meta"><strong>Radean K.</strong><span>Project Hub</span></div><a class="project-card__link" href="https://my-home-page-2qeg.vercel.app" target="_blank" rel="noopener">View Project Hub ↗</a></div></article>
-      <article class="project-card" data-name="Wayne E."><div class="project-preview project-preview--image"><img src="../assets/summer-2026/projects/wayne.jpg" alt="Wayne E.'s Project Hub homepage" loading="lazy"></div><div class="project-card__body"><span class="student-avatar"><img src="../assets/summer-2026/students-pic/Wayne.jpeg" alt="Wayne E." loading="lazy"></span><div class="project-card__meta"><strong>Wayne E.</strong><span>Project Hub</span></div><a class="project-card__link" href="https://my-home-page-eight-sigma.vercel.app" target="_blank" rel="noopener">View Project Hub ↗</a></div></article>
+      <article class="project-card project-card--flippable" data-name="Arsha A."><div class="project-card__flip"><div class="project-card__face project-card__face--front"><div class="project-preview project-preview--image"><img src="../assets/summer-2026/projects/arsha.jpg" alt="Arsha A.'s Project Hub homepage" loading="lazy"></div><div class="project-card__body"><span class="student-avatar"><img src="../assets/summer-2026/students-pic/arsha.JPG" alt="Arsha A." loading="lazy"></span><div class="project-card__meta"><strong>Arsha A.</strong><span>Project Hub</span></div><div class="project-card__actions"><button class="reflection-toggle" type="button" data-reflection-toggle aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11.5a7.5 7.5 0 0 1-11.1 6.6L4 20l1.9-4.5A7.5 7.5 0 1 1 20 11.5z"/><path d="M8.5 11.5h.01M12 11.5h.01M15.5 11.5h.01"/></svg>Read reflection</button><a class="project-card__link" href="https://my-home-page-wine.vercel.app/" target="_blank" rel="noopener">View Project Hub ↗</a></div></div></div><div class="project-card__face project-card__face--back"><div class="project-card__reflection-header"><p class="project-card__reflection-eyebrow">ARSHA'S REFLECTION</p></div><p class="project-card__reflection-quote">“Sometimes it did not feel like a class because of how friendly everyone was.”</p><button class="project-card__reflection-note" type="button" data-note-open aria-label="View Arsha A.'s handwritten reflection"><img src="../assets/summer-2026/students-note/arsha-note.png" alt="Arsha A.'s handwritten reflection"></button><div class="project-card__reflection-actions"><button class="project-card__reflection-link" type="button" data-note-open>View full note</button><button class="reflection-toggle reflection-toggle--back" type="button" data-reflection-toggle aria-label="Back to project" aria-pressed="false" tabindex="-1">↻ Project</button></div></div></div></article>
+      <article class="project-card" data-name="Towheed B."><div class="project-preview project-preview--image"><img src="../assets/summer-2026/projects/towheed-pro.jpg" alt="Towheed B.'s Project Hub homepage" loading="lazy"></div><div class="project-card__body"><span class="student-avatar"><img src="../assets/summer-2026/students-pic/towheed.jpeg" alt="Towheed B." loading="lazy"></span><div class="project-card__meta"><strong>Towheed B.</strong><span>Project Hub</span></div><div class="project-card__actions"><a class="project-card__link" href="https://my-home-page-henna.vercel.app/" target="_blank" rel="noopener">View Project Hub ↗</a></div></div></article>
+      <article class="project-card" data-name="Nilo Z."><div class="project-preview project-preview--image"><img src="../assets/summer-2026/projects/nilo.png" alt="Nilo Z.'s Project Hub homepage" loading="lazy"></div><div class="project-card__body"><span class="student-avatar"><img src="../assets/summer-2026/students-pic/nilo.jpeg" alt="Nilo Z." loading="lazy"></span><div class="project-card__meta"><strong>Nilo Z.</strong><span>Project Hub</span></div><div class="project-card__actions"><a class="project-card__link" href="https://my-home-page-kappa.vercel.app" target="_blank" rel="noopener">View Project Hub ↗</a></div></div></article>
+      <article class="project-card" data-name="Artin K."><div class="project-preview project-preview--image"><img src="../assets/summer-2026/projects/artin-pro.jpg" alt="Artin K.'s Project Hub homepage" loading="lazy"></div><div class="project-card__body"><span class="student-avatar"><img src="../assets/summer-2026/students-pic/artin.jpeg" alt="Artin K." loading="lazy"></span><div class="project-card__meta"><strong>Artin K.</strong><span>Project Hub</span></div><div class="project-card__actions"><a class="project-card__link" href="https://my-home-page-coral.vercel.app/" target="_blank" rel="noopener">View Project Hub ↗</a></div></div></article>
+      <article class="project-card" data-name="Arwin F."><div class="project-preview project-preview--image"><img src="../assets/summer-2026/projects/arwin-pro.png" alt="Arwin F.'s Project Hub homepage" loading="lazy"></div><div class="project-card__body"><span class="student-avatar"><img class="student-avatar__image--arwin" src="../assets/summer-2026/students-pic/arwin.JPG" alt="Arwin F." loading="lazy"></span><div class="project-card__meta"><strong>Arwin F.</strong><span>Project Hub</span></div><div class="project-card__actions"><a class="project-card__link" href="https://my-home-page-alru.vercel.app/" target="_blank" rel="noopener">View Project Hub ↗</a></div></div></article>
+      <article class="project-card" data-name="Ghazal M."><div class="project-preview project-preview--image"><img src="../assets/summer-2026/projects/ghazal-pro.jpg" alt="Ghazal M.'s Project Hub homepage" loading="lazy"></div><div class="project-card__body"><span class="student-avatar"><img src="../assets/summer-2026/students-pic/ghazal.jpeg" alt="Ghazal M." loading="lazy"></span><div class="project-card__meta"><strong>Ghazal M.</strong><span>Project Hub</span></div><div class="project-card__actions"><a class="project-card__link" href="https://my-home-page-phi.vercel.app" target="_blank" rel="noopener">View Project Hub ↗</a></div></div></article>
+      <article class="project-card" data-name="Paria S."><div class="project-preview project-preview--image"><img src="../assets/summer-2026/projects/paria.png" alt="Paria S.'s Project Hub homepage" loading="lazy"></div><div class="project-card__body"><span class="student-avatar"><img src="../assets/summer-2026/students-pic/paria.JPG" alt="Paria S." loading="lazy"></span><div class="project-card__meta"><strong>Paria S.</strong><span>Project Hub</span></div><div class="project-card__actions"><a class="project-card__link" href="https://my-home-page-sepia.vercel.app" target="_blank" rel="noopener">View Project Hub ↗</a></div></div></article>
+      <article class="project-card" data-name="Radean K."><div class="project-preview project-preview--image"><img src="../assets/summer-2026/projects/radean.jpg" alt="Radean K.'s Project Hub homepage" loading="lazy"></div><div class="project-card__body"><span class="student-avatar"><img src="../assets/summer-2026/students-pic/radean.jpeg" alt="Radean K." loading="lazy"></span><div class="project-card__meta"><strong>Radean K.</strong><span>Project Hub</span></div><div class="project-card__actions"><a class="project-card__link" href="https://my-home-page-2qeg.vercel.app" target="_blank" rel="noopener">View Project Hub ↗</a></div></div></article>
+      <article class="project-card" data-name="Wayne E."><div class="project-preview project-preview--image"><img src="../assets/summer-2026/projects/wayne.jpg" alt="Wayne E.'s Project Hub homepage" loading="lazy"></div><div class="project-card__body"><span class="student-avatar"><img src="../assets/summer-2026/students-pic/Wayne.jpeg" alt="Wayne E." loading="lazy"></span><div class="project-card__meta"><strong>Wayne E.</strong><span>Project Hub</span></div><div class="project-card__actions"><a class="project-card__link" href="https://my-home-page-eight-sigma.vercel.app" target="_blank" rel="noopener">View Project Hub ↗</a></div></div></article>
     </div>
   </div></section>
   <!-- FINAL CTA BANNER -->
   <section class="cta-banner-section">
-    <div class="cta-banner fw-cta-spectrum fw-cta-motif">
+    <div class="cta-banner fw-cta-spectrum fw-cta-motif fw-grain">
       <div class="cta-banner__inner">
         <div class="cta-banner__panel">
           <h2 class="cta-banner__title">Help your child bring <span class="gold-word">an idea to life.</span></h2>
@@ -133,8 +173,8 @@
   </section>
 
 </main>
-<section class="newsletter-strip" aria-labelledby="newsletter-title"><div class="container"><div class="newsletter-grid"><div class="newsletter-text"><h3 id="newsletter-title">Stay updated.</h3><p>Be first to hear about new cohorts and program announcements.</p></div><form class="newsletter-form" onsubmit="event.preventDefault();"><input type="email" placeholder="your@email.com" aria-label="Email address" required><button type="submit">Subscribe</button></form></div></div></section>
-<footer class="site">
+<section class="newsletter-strip fw-bg-sand fw-grain" aria-labelledby="newsletter-title"><div class="container"><div class="newsletter-grid"><div class="newsletter-text"><h3 id="newsletter-title">Stay updated.</h3><p>Be first to hear about new cohorts and program announcements.</p></div><form class="newsletter-form" onsubmit="event.preventDefault();"><input type="email" placeholder="your@email.com" aria-label="Email address" required><button type="submit">Subscribe</button></form></div></div></section>
+<footer class="site fw-bg-navy fw-grain">
   <div class="container">
     <div class="foot-grid">
       <div class="foot-brand">
@@ -203,7 +243,7 @@
       });
       card.addEventListener('keydown', function (event) {
         if (event.key === 'Enter' || event.key === ' ') {
-          if (card.classList.contains('is-flipped')) return;
+          if (event.target !== card || card.classList.contains('is-flipped')) return;
           event.preventDefault();
           openProject();
         }
@@ -242,7 +282,7 @@
       action.dataset.reflectionToggle = '';
       action.setAttribute('aria-pressed', 'false');
       action.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11.5a7.5 7.5 0 0 1-11.1 6.6L4 20l1.9-4.5A7.5 7.5 0 1 1 20 11.5z"/><path d="M8.5 11.5h.01M12 11.5h.01M15.5 11.5h.01"/></svg>Read reflection';
-      front.querySelector('.project-card__body').appendChild(action);
+      front.querySelector('.project-card__actions').prepend(action);
 
       back.innerHTML = '<div class="project-card__reflection-header"><p class="project-card__reflection-eyebrow">' + name.split(' ')[0].toUpperCase() + '\'S REFLECTION</p></div><p class="project-card__reflection-quote">' + reflectionMessage + '</p><button class="project-card__reflection-note" type="button" data-note-open aria-label="View ' + name + '\'s handwritten reflection"><img src="' + noteSource + '" alt="' + name + '\'s handwritten reflection"></button><div class="project-card__reflection-actions"><button class="project-card__reflection-link" type="button" data-note-open>View full note</button></div>';
       backAction.className = 'reflection-toggle reflection-toggle--back';
@@ -311,5 +351,6 @@
   })();
 </script>
 <script src="../scripts/newsletter.js" defer></script>
+<script src="../scripts/header-scroll.js" defer></script>
 </body>
 </html>

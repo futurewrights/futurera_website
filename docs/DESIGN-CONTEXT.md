@@ -116,13 +116,13 @@ Newsletter, contact, social, secondary nav.
 
 ### Current design updates (2026-12-09)
 
-- The homepage hero serves the original bootcamp photograph
-  (`home_page_hero.jpeg`) at every viewport. On mobile the photo appears above
+- The homepage hero serves responsive WebP sizes of the original bootcamp photograph
+  (`home_page_hero.jpeg`), from 480px to 2304px wide. On mobile the photo appears above
   the copy. The header scroll behavior is in `scripts/header-scroll.js`.
 - The hero has the shared grain overlay at .10 opacity on desktop and .08 on
   mobile. Its dark scrim protects text contrast.
 - Homepage section surfaces follow navy hero and ticker, sand program details,
-  cream Why section, sand About section, magenta Summer showcase, cream FAQ,
+  cream Why section, sand About section, magenta Summer showcase, sand FAQ,
   spectrum closing invitation, sand newsletter, and navy footer. The closing
   invitation shares its indigo, magenta and cyan gradient with the Team page.
 - The homepage closing invitation pairs its live copy with a transparent

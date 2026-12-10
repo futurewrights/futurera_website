@@ -89,7 +89,7 @@ footer.site .foot-social-links a {
 footer.site .foot-social-links a:hover {
   background: #f4b400;
   border-color: #f4b400;
-  color: #0e0e0f;
+  color: var(--fw-navy);
 }
 footer.site .foot-social-links svg { width: 16px; height: 16px; }
 

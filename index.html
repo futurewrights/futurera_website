@@ -62,18 +62,20 @@
   <!-- HERO -->
   <section class="fw-bg-navy fw-hero fw-surface-navy fw-grain">
     <div class="fw-hero__media">
-      <picture>
-        <source media="(max-width: 768px)" srcset="assets/images/home-hero-mobile.webp" type="image/webp">
-        <img class="fw-hero__bgimg" src="assets/images/home_page_hero.jpeg"
-             width="6000" height="4000" fetchpriority="high"
-             alt="A student building a project on a laptop during a Future Wrights AI bootcamp">
-      </picture>
+      <img class="fw-hero__bgimg" src="assets/images/home-hero-1152.webp"
+           srcset="assets/images/home-hero-480.webp 480w,
+                   assets/images/home-hero-768.webp 768w,
+                   assets/images/home-hero-1152.webp 1152w,
+                   assets/images/home-hero-mobile.webp 1536w,
+                   assets/images/home-hero-2304.webp 2304w"
+           sizes="100vw" width="6000" height="4000" fetchpriority="high"
+           alt="A student building a project on a laptop during a Future Wrights AI bootcamp">
       <div class="fw-hero__scrim" aria-hidden="true"></div>
     </div>
     <div class="container fw-hero__inner">
       <div class="fw-hero__copy">
         <span class="fw-eyebrow"><span>AI education for students in Grades 8–12<span class="fw-eyebrow__loc"> &middot; Toronto</span></span></span>
-        <h1 class="fw-hero__title">Developing human capability<br>for the AI era.</h1>
+        <h1 class="fw-hero__title">Developing human capability for the <span class="gold-word">AI era.</span></h1>
         <p class="fw-hero__lede">Your child learns to work thoughtfully with AI through meaningful projects and practical challenges. Guided by university educators and industry mentors, they explore ideas, make decisions, evaluate results and take responsibility for their work.</p>
         <div class="fw-hero__cta">
           <a class="btn btn-primary" href="pages/bootcamp-march-2027.html">Explore March Break 2027</a>
@@ -231,7 +233,7 @@
         <p>In our Summer 2026 flagship program, students turned their ideas into real projects &mdash; designing, building, debugging, launching, and presenting along the way.</p>
       </div>
       <div class="summer-highlight-video reveal">
-        <video controlsList="nodownload" preload="metadata" poster="assets/images/flagship-summer-2026-poster.jpg">
+        <video controlsList="nodownload" preload="metadata" poster="assets/images/flagship-summer-2026-poster.webp">
           <source src="https://nham2kihiqpgl3e4.public.blob.vercel-storage.com/flagship_summer2026.mp4" type="video/mp4">
           Your browser does not support the video tag.
         </video>
@@ -251,16 +253,36 @@
           <a class="btn btn-primary" href="pages/summer-2026-showcase.html">Explore the Summer 2026 Showcase</a>
         </div>
         <div class="summer-collage" aria-hidden="true">
-          <figure class="summer-collage__photo"><img src="assets/summer-2026/gallery/DSC00593.jpeg" alt="" loading="lazy"></figure>
-          <figure class="summer-collage__photo"><img src="assets/summer-2026/gallery/DSC00628.jpeg" alt="" loading="lazy"></figure>
-          <figure class="summer-collage__photo"><img src="assets/summer-2026/gallery/DSC00644.jpeg" alt="" loading="lazy"></figure>
-          <figure class="summer-collage__photo"><img src="assets/summer-2026/gallery/DSC00659.jpeg" alt="" loading="lazy"></figure>
+          <figure class="summer-collage__photo">
+            <img src="assets/images/home-collage/DSC00593-256.webp"
+                 srcset="assets/images/home-collage/DSC00593-256.webp 256w, assets/images/home-collage/DSC00593-512.webp 512w, assets/images/home-collage/DSC00593-768.webp 768w"
+                 sizes="auto, (max-width: 760px) min(40vw, 244px), min(21vw, 244px)"
+                 width="256" height="192" alt="" loading="lazy" decoding="async">
+          </figure>
+          <figure class="summer-collage__photo">
+            <img src="assets/images/home-collage/DSC00628-256.webp"
+                 srcset="assets/images/home-collage/DSC00628-256.webp 256w, assets/images/home-collage/DSC00628-512.webp 512w, assets/images/home-collage/DSC00628-768.webp 768w"
+                 sizes="auto, (max-width: 760px) min(40vw, 244px), min(21vw, 244px)"
+                 width="256" height="192" alt="" loading="lazy" decoding="async">
+          </figure>
+          <figure class="summer-collage__photo">
+            <img src="assets/images/home-collage/DSC00644-256.webp"
+                 srcset="assets/images/home-collage/DSC00644-256.webp 256w, assets/images/home-collage/DSC00644-512.webp 512w, assets/images/home-collage/DSC00644-768.webp 768w"
+                 sizes="auto, (max-width: 760px) min(40vw, 244px), min(21vw, 244px)"
+                 width="256" height="192" alt="" loading="lazy" decoding="async">
+          </figure>
+          <figure class="summer-collage__photo">
+            <img src="assets/images/home-collage/DSC00659-256.webp"
+                 srcset="assets/images/home-collage/DSC00659-256.webp 256w, assets/images/home-collage/DSC00659-512.webp 512w, assets/images/home-collage/DSC00659-768.webp 768w"
+                 sizes="auto, (max-width: 760px) min(40vw, 244px), min(21vw, 244px)"
+                 width="256" height="192" alt="" loading="lazy" decoding="async">
+          </figure>
         </div>
       </div>
     </div>
   </section>
   <!-- FAQ -->
-  <section class="fw-grain fw-bg-cream section section--alt fw-surface-sand" id="faq">
+  <section class="fw-grain fw-bg-sand section section--alt fw-surface-sand" id="faq">
     <div class="container">
       <div class="section-head reveal">
         <span class="eyebrow gold">Parent FAQs</span>
@@ -338,7 +360,7 @@
 
   <!-- FINAL CTA BANNER -->
   <section class="fw-bg-navy cta-banner-section">
-    <div class="cta-banner fw-cta-spectrum">
+    <div class="cta-banner fw-cta-spectrum fw-grain">
       <div class="cta-banner__inner">
         <img class="cta-banner__art" src="assets/images/fw-think-build-lead-banner-v2.webp" width="1756" height="895" loading="lazy" decoding="async" alt="Three abstract students build an indigo invention from a golden idea.">
         <div class="cta-banner__panel">

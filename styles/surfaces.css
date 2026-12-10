@@ -40,25 +40,16 @@
   position: relative;
   z-index: 1;
 }
-section.fw-grain.fw-bg-navy,
-footer.fw-grain.fw-bg-navy { --fw-grain-opacity: .16; }
-section.fw-grain.fw-hero { --fw-grain-opacity: .10; }
+.fw-grain:is(.fw-bg-navy, .cta-banner, .article-cta, .cta-band) { --fw-grain-opacity: .10; }
 section.fw-grain.fw-bg-magenta { --fw-grain-opacity: .11; }
-section.fw-grain.fw-bg-sand {
+section.fw-grain:is(.fw-bg-sand, .fw-bg-cream) {
   --fw-grain-opacity: .03;
   --fw-grain-blend: multiply;
 }
-section.fw-grain.fw-bg-cream {
-  --fw-grain-opacity: .07;
-  --fw-grain-blend: multiply;
-}
 @media (max-width: 768px) {
-  section.fw-grain.fw-bg-navy,
-  footer.fw-grain.fw-bg-navy { --fw-grain-opacity: .14; }
-  section.fw-grain.fw-hero { --fw-grain-opacity: .08; }
+  .fw-grain:is(.fw-bg-navy, .cta-banner, .article-cta, .cta-band) { --fw-grain-opacity: .08; }
   section.fw-grain.fw-bg-magenta { --fw-grain-opacity: .09; }
-  section.fw-grain.fw-bg-sand { --fw-grain-opacity: .02; }
-  section.fw-grain.fw-bg-cream { --fw-grain-opacity: .05; }
+  section.fw-grain:is(.fw-bg-sand, .fw-bg-cream) { --fw-grain-opacity: .02; }
 }
 section.fw-bg-navy,
 footer.fw-bg-navy {
@@ -83,16 +74,11 @@ section.fw-bg-magenta {
     radial-gradient(ellipse 60% 110% at 48% 100%, color-mix(in srgb, var(--fw-violet) 42%, transparent), transparent 76%),
     linear-gradient(112deg, var(--fw-indigo), var(--fw-midnight) 58%, var(--fw-navy));
 }
-.fw-cta-spectrum::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: 1;
-  pointer-events: none;
-  background: url("../assets/images/fw-grain.webp") repeat;
-  background-size: 256px 256px;
-  mix-blend-mode: overlay;
-  opacity: .08;
+/* Hard light keeps light flecks visible in dark banner gradients. */
+.fw-grain:is(.cta-banner, .article-cta, .cta-band) { --fw-grain-blend: hard-light; }
+.fw-grain:is(.cta-banner, .article-cta, .cta-band)::after {
+  z-index: -1;
+  border-radius: inherit;
 }
 .fw-cta-spectrum > .cta-banner__inner { z-index: 2; }
 .fw-cta-motif::before {
@@ -105,7 +91,6 @@ section.fw-bg-magenta {
   opacity: .88;
 }
 @media (max-width: 768px) {
-  .fw-cta-spectrum::after { opacity: .06; }
   .fw-cta-motif::before {
     background-position: center 12%;
     background-size: min(88vw, 520px) auto;
@@ -127,33 +112,33 @@ section:is(.fw-bg-sand, .fw-bg-cream) :is(
 }
 
 /* The homepage and Team page use the same sand newsletter and pill form. */
-:is(.home, .team-page, .march-page, .contact-page) .newsletter-strip {
+:is(.home, .team-page, .march-page, .contact-page, .student-showcase) .newsletter-strip {
   border-top: 0;
   color: var(--fw-navy);
 }
-:is(.home, .team-page, .march-page, .contact-page) .newsletter-text h3 {
+:is(.home, .team-page, .march-page, .contact-page, .student-showcase) .newsletter-text h3 {
   color: var(--fw-navy);
   font-family: var(--fw-font-heading);
 }
-:is(.home, .team-page, .march-page, .contact-page) .newsletter-text p { color: var(--fw-ink-muted); }
-:is(.home, .team-page, .march-page, .contact-page) .newsletter-form {
+:is(.home, .team-page, .march-page, .contact-page, .student-showcase) .newsletter-text p { color: var(--fw-ink-muted); }
+:is(.home, .team-page, .march-page, .contact-page, .student-showcase) .newsletter-form {
   background: var(--fw-cream);
   border: 1px solid var(--fw-card-border);
   border-radius: var(--radius-pill);
 }
-:is(.home, .team-page, .march-page, .contact-page) .newsletter-form:focus-within { border-color: var(--fw-navy); }
-:is(.home, .team-page, .march-page, .contact-page) .newsletter-form input { color: var(--fw-navy); }
-:is(.home, .team-page, .march-page, .contact-page) .newsletter-form button {
+:is(.home, .team-page, .march-page, .contact-page, .student-showcase) .newsletter-form:focus-within { border-color: var(--fw-navy); }
+:is(.home, .team-page, .march-page, .contact-page, .student-showcase) .newsletter-form input { color: var(--fw-navy); }
+:is(.home, .team-page, .march-page, .contact-page, .student-showcase) .newsletter-form button {
   background: var(--fw-gold);
   border-radius: var(--radius-pill);
   color: var(--fw-navy);
   font-weight: 600;
 }
-:is(.home, .team-page, .march-page, .contact-page) .newsletter-form button:hover {
+:is(.home, .team-page, .march-page, .contact-page, .student-showcase) .newsletter-form button:hover {
   background: var(--fw-gold-hover);
   color: var(--fw-navy);
 }
-:is(.home, .team-page, .march-page, .contact-page) .newsletter-done { color: var(--fw-navy); }
+:is(.home, .team-page, .march-page, .contact-page, .student-showcase) .newsletter-done { color: var(--fw-navy); }
 
 footer.site.fw-bg-navy { color: rgba(255, 254, 248, .82); }
 footer.site.fw-bg-navy h4,
