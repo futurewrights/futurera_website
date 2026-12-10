@@ -5,6 +5,18 @@
 <meta name="viewport" content="width=device-width,initial-scale=1" />
 <title>Apply — March 2027 Bootcamp | Future Wrights</title>
 <meta name="description" content="Apply for Build with AI, March 15–19, 2027, for ages 13–16 at Webtree Academy in North York. Choose morning or afternoon sessions. Five sessions, 15 hours total. $949 CAD, including applicable taxes." />
+<link rel="canonical" href="https://www.futurewrights.ai/pages/apply-march-2027.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Future Wrights">
+<meta property="og:url" content="https://www.futurewrights.ai/pages/apply-march-2027.html">
+<meta property="og:title" content="Apply — March 2027 Bootcamp | Future Wrights">
+<meta property="og:description" content="Apply for Build with AI, March 15–19, 2027, for ages 13–16 at Webtree Academy in North York. Choose morning or afternoon sessions. Five sessions, 15 hours total. $949 CAD, including applicable taxes.">
+<meta property="og:image" content="https://www.futurewrights.ai/assets/images/fw-social-preview.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Future Wrights: Developing human capability for the AI era. Three students assemble a telescope.">
+<meta name="twitter:card" content="summary_large_image">
 
 <link rel="icon" type="image/png" href="../assets/images/fw_favicon.png" />
 <link rel="apple-touch-icon" href="../assets/images/fw_favicon.png" />
@@ -13,36 +25,28 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 
+<link href="https://api.fontshare.com/v2/css?f[]=general-sans@500,600,700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../styles/site.css">
 
 <style>
   /* Focused application entry; shared navigation, buttons and footer stay in use. */
-  .apply-page main { background: #fff; color: var(--ink); font-size: 16px; }
-  .apply-page main h1,
-  .apply-page main h2,
-  .apply-page main h3 { font-family: var(--font-sans); color: var(--navy); }
-  .apply-page main a:focus-visible { outline: 2px solid #07677c; outline-offset: 4px; }
+  .apply-page main {
+    --ink: var(--fw-navy);
+    --brand-accent: var(--fw-gold);
+    color: var(--fw-navy);
+    font-size: 16px;
+  }
+  .apply-page main :is(h1, h2, h3) { font-family: var(--fw-font-heading); color: var(--fw-navy); }
+  .apply-page main a:focus-visible { outline: 2px solid var(--fw-navy); outline-offset: 4px; box-shadow: none; }
 
-  .apply-entry {
-    position: relative; overflow: hidden; isolation: isolate; padding: 40px 0 48px;
-    color: #f5f7fb;
-    background: radial-gradient(125% 100% at 22% 8%, #16356b 0%, #0A1B3D 46%, #050e1c 100%);
-  }
-  .apply-entry::before {
-    content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none;
-    background-image: linear-gradient(rgba(255,255,255,.045) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.045) 1px, transparent 1px);
-    background-size: 62px 62px;
-    -webkit-mask-image: radial-gradient(78% 62% at 50% 32%, #000 0%, transparent 82%);
-    mask-image: radial-gradient(78% 62% at 50% 32%, #000 0%, transparent 82%);
-  }
-  .apply-entry .container { position: relative; z-index: 1; }
-  .apply-page .apply-entry a:focus-visible { outline-color: var(--brand-accent); }
+  .apply-entry { padding: 40px 0 48px; color: var(--fw-cream); }
+  .apply-page .apply-entry a:focus-visible { outline-color: var(--fw-cream); }
   .apply-back {
     display: flex; align-items: center; gap: 8px; width: fit-content;
-    margin-bottom: 28px; color: rgba(255,255,255,.72); font-size: 16px;
+    margin-bottom: 28px; color: rgba(255,254,248,.82); font-size: 16px;
     text-decoration: underline; text-underline-offset: 4px;
   }
-  .apply-back:hover { color: #fff; }
+  .apply-back:hover { color: var(--fw-cream); }
   .apply-entry__grid {
     display: grid;
     grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr);
@@ -52,57 +56,59 @@
     align-items: start; max-width: 1180px; margin-inline: auto;
   }
   .apply-intro { grid-area: copy; }
-  .apply-intro .eyebrow { font-size: 13px; margin-bottom: 16px; color: var(--brand-accent); }
-  .apply-page .apply-intro h1 { color: #fff; }
+  .apply-intro .eyebrow { display: inline-flex; align-items: center; gap: 8px; font-size: 12px; margin-bottom: 16px; color: var(--brand-accent); }
+  .apply-intro .eyebrow::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+  .apply-page .apply-intro h1 { color: var(--fw-cream); }
   .apply-intro h1 {
-    font-size: clamp(36px, 3.3vw, 44px); font-weight: 600;
+    font-size: clamp(38px, 5.2vw, 68px); font-weight: 600;
     line-height: 1.12; letter-spacing: -.025em; text-wrap: balance;
     max-width: 16ch; margin: 0 0 20px;
   }
-  .apply-intro p { max-width: 45ch; font-size: 18px; line-height: 1.65; margin: 0; color: rgba(255,255,255,.80); }
+  .apply-intro p { max-width: 45ch; font-size: 18px; line-height: 1.65; margin: 0; color: rgba(255,254,248,.85); }
   .apply-action { grid-area: action; }
   .apply-action .btn { font-size: 16px; min-height: 54px; justify-content: center; }
-  .apply-action__notice { margin: 12px 0 0; font-size: 16px; line-height: 1.5; color: rgba(255,255,255,.72); }
+  .apply-action .btn-primary:hover { background: var(--fw-gold-hover); }
+  .apply-action__notice { margin: 12px 0 0; font-size: 16px; line-height: 1.5; color: rgba(255,254,248,.82); }
 
   .apply-details {
     grid-area: details; padding: var(--sp-4) var(--sp-5);
-    background: #fff; color: var(--ink); border: 1px solid var(--line); border-radius: var(--radius-md);
-    box-shadow: 0 24px 60px rgba(0,0,0,.34);
+    background: var(--fw-cream); color: var(--fw-navy); border: 1px solid var(--fw-card-border); border-radius: var(--fw-card-radius);
+    box-shadow: 0 24px 60px rgba(0,0,0,.16);
   }
-  .apply-details h2 { font-size: 14px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; line-height: 1.4; margin: 0 0 var(--sp-2); padding-bottom: var(--sp-2); border-bottom: 1px solid var(--line); }
+  .apply-details h2 { font-size: 14px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; line-height: 1.4; margin: 0 0 var(--sp-2); padding-bottom: var(--sp-2); border-bottom: 1px solid var(--fw-card-border); }
   .apply-details dl { margin: 0; }
   .apply-details__row { display: grid; grid-template-columns: 126px minmax(0, 1fr); gap: 12px; padding: 7px 0; font-size: 16px; line-height: 1.5; }
-  .apply-details__row + .apply-details__row { border-top: 1px solid #eef0f5; }
+  .apply-details__row + .apply-details__row { border-top: 1px solid var(--fw-card-border); }
   .apply-details__row:last-child { padding-bottom: 0; }
-  .apply-details dt { display: grid; grid-template-columns: 18px minmax(0, 1fr); gap: 12px; align-items: start; font-weight: 600; color: var(--navy); }
-  .apply-details dt svg { width: 16px; height: 16px; color: var(--brand-accent-2); margin-top: 3px; }
+  .apply-details dt { display: grid; grid-template-columns: 18px minmax(0, 1fr); gap: 12px; align-items: start; font-weight: 600; color: var(--fw-navy); }
+  .apply-details dt svg { width: 16px; height: 16px; color: var(--fw-gold-text); margin-top: 3px; }
   .apply-details dd { margin: 0; }
-  .apply-details strong { font-weight: 600; color: var(--navy); }
+  .apply-details strong { font-weight: 600; color: var(--fw-navy); }
   .apply-session { display: block; }
-  .apply-details__note { display: block; margin-top: 6px; color: var(--ink-muted); }
+  .apply-details__note { display: block; margin-top: 6px; color: var(--fw-ink-muted); }
   .apply-details__tuition strong { font-weight: 700; }
 
-  .apply-next { padding: var(--sp-6) 0; background: #fff; }
+  .apply-next { padding: var(--sp-6) 0; }
   .apply-next h2 { font-size: clamp(26px, 2.8vw, 36px); font-weight: 600; line-height: 1.2; letter-spacing: -.02em; text-align: center; margin: 0 0 32px; }
   .apply-steps { --apply-step-gap: 40px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--apply-step-gap); list-style: none; padding: 0; max-width: 1080px; margin: 0 auto; }
-  .apply-step { position: relative; min-width: 0; padding: var(--sp-4) var(--sp-4) var(--sp-5); background: #f7f9fd; border: 1px solid #e7ecf6; border-radius: var(--radius-md); }
-  .apply-step__arrow { position: absolute; top: 50%; left: calc(100% + var(--apply-step-gap) / 2); width: 24px; height: 24px; color: var(--gold-ink); pointer-events: none; transform: translate(-50%, -50%); }
+  .apply-step { position: relative; min-width: 0; padding: var(--sp-4) var(--sp-4) var(--sp-5); background: var(--fw-cream); border: 1px solid var(--fw-card-border); border-radius: var(--fw-card-radius); }
+  .apply-step__arrow { position: absolute; top: 50%; left: calc(100% + var(--apply-step-gap) / 2); width: 24px; height: 24px; color: var(--fw-gold-text); pointer-events: none; transform: translate(-50%, -50%); }
   .apply-step__number {
     display: grid; place-items: center; width: 34px; height: 34px;
-    border-radius: 50%; background: var(--brand-accent); color: var(--navy);
+    border-radius: 50%; background: var(--brand-accent); color: var(--fw-navy);
     font-size: 16px; font-weight: 600; margin-bottom: 16px;
   }
   .apply-step h3 { font-size: 20px; font-weight: 600; letter-spacing: -.02em; line-height: 1.3; margin: 0 0 10px; }
-  .apply-step p { font-size: 16px; line-height: 1.6; margin: 0; }
+  .apply-step p { color: var(--fw-ink-muted); font-size: 16px; line-height: 1.6; margin: 0; }
   .apply-policies {
     display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 12px 18px;
     padding: 18px 24px; max-width: 1080px; margin: 32px auto 0;
-    border: 1px solid var(--line); border-radius: 12px;
+    border: 1px solid var(--fw-card-border); border-radius: 12px;
     font-size: 16px; line-height: 1.5;
   }
-  .apply-policies a { color: var(--navy); font-weight: 500; text-decoration: underline; text-underline-offset: 4px; overflow-wrap: anywhere; }
-  .apply-policies a:hover { color: #07677c; }
-  .apply-policies__separator { color: var(--ink-muted); }
+  .apply-policies a { color: var(--fw-navy); font-weight: 500; text-decoration: underline; text-underline-offset: 4px; overflow-wrap: anywhere; }
+  .apply-policies a:hover { color: var(--fw-gold-text); }
+  .apply-policies__separator { color: var(--fw-ink-muted); }
 
   @media (min-width: 921px) and (max-width: 1180px) {
     .apply-entry__grid { gap: 24px var(--sp-4); }
@@ -121,7 +127,7 @@
   @media (max-width: 760px) {
     .apply-entry { padding: 24px 0 32px; }
     .apply-back { margin-bottom: 24px; }
-    .apply-intro h1 { font-size: clamp(28px, 5.5vw, 32px); }
+    .apply-intro h1 { font-size: clamp(34px, 8.5vw, 46px); }
     .apply-intro p { font-size: 16px; line-height: 1.6; }
     .apply-details { padding: 20px; }
     .apply-details__row { grid-template-columns: 88px minmax(0, 1fr); gap: 12px; }
@@ -140,12 +146,13 @@
 </style>
 <link rel="stylesheet" href="../styles/footer.css">
 <link rel="stylesheet" href="../styles/brand.css">
+<link rel="stylesheet" href="../styles/surfaces.css">
 </head>
 <body class="apply-page">
 
 <a class="skip-link" href="#main">Skip to main content</a>
 
-<header class="site scrolled" id="siteHeader">
+<header class="site site--over-hero" id="siteHeader">
   <div class="container nav">
     <a class="brand-link" href="../index.html" aria-label="Future Wrights home">
       <span class="brand-logo"><img src="../assets/images/fw-logo.png" alt="Future Wrights" /></span>
@@ -173,7 +180,7 @@
 </header>
 
 <main id="main">
-  <section class="apply-entry" aria-labelledby="apply-title">
+  <section class="apply-entry fw-bg-navy fw-grain" aria-labelledby="apply-title">
     <div class="container">
       <div class="apply-entry__grid">
         <div class="apply-intro">
@@ -203,7 +210,7 @@
     </div>
   </section>
 
-  <section class="apply-next" aria-labelledby="apply-next-title">
+  <section class="apply-next fw-bg-sand fw-grain" aria-labelledby="apply-next-title">
     <div class="container">
       <h2 id="apply-next-title">What happens next</h2>
       <ol class="apply-steps" role="list">
@@ -237,7 +244,7 @@
   </section>
 </main>
 
-<footer class="site">
+<footer class="site fw-bg-navy fw-grain">
   <div class="container">
     <div class="foot-grid">
       <div class="foot-brand">
@@ -279,7 +286,6 @@
     </div>
     <div class="legal">
       <span>© 2026 Future Wrights. All rights reserved.</span>
-      <span>Aligned with Ontario Ministry of Education expectations.</span>
     </div>
   </div>
 </footer>
@@ -311,5 +317,6 @@
   })();
 </script>
 
+<script src="../scripts/header-scroll.js" defer></script>
 </body>
 </html>

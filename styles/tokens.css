@@ -22,9 +22,9 @@
   --color-gold-50:  #fef8e1;
 
   /* ---------- Color · Neutrals ---------- */
-  --color-ink:       #0f1742;      /* primary text — deep navy-leaning */
-  --color-ink-2:     #1f2a44;
-  --color-text:      #1f2a44;      /* default body text */
+  --color-ink:       var(--fw-navy); /* primary text */
+  --color-ink-2:     var(--fw-navy);
+  --color-text:      var(--fw-navy);      /* default body text */
   --color-text-muted:#525a73;      /* WCAG AA on white */
   --color-text-soft: #6b7280;      /* secondary, captions */
   --color-line:      #e5e9f2;

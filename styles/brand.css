@@ -1,3 +1,63 @@
+/* Shared brand colors also serve pages using the legacy token sheet. */
+:root {
+  --fw-navy: #0A1B3D;
+  --fw-cream: #FFFEF8;
+  --site-header-height: 82px;
+}
+@media (max-width: 980px) {
+  :root { --site-header-height: 72px; }
+}
+
+/* Let the opening section paint behind the sticky navigation while keeping
+   its content below the bar, including when the page opens at an anchor. */
+header.site--over-hero { margin-bottom: calc(-1 * var(--site-header-height)); }
+.site--over-hero + main > :first-child > .container { margin-block-start: var(--site-header-height); }
+
+header.site {
+  --nav-text: var(--fw-cream);
+  --nav-glass: linear-gradient(rgba(255,254,248,.08), rgba(255,254,248,.08)), rgba(10,27,61,.58);
+  --nav-edge: rgba(255,254,248,.14);
+  --nav-hover: var(--fw-navy);
+}
+header.site--on-light {
+  --nav-text: var(--fw-navy);
+  --nav-glass: rgba(255,254,248,.68);
+  --nav-edge: rgba(10,27,61,.12);
+  --nav-hover: var(--fw-cream);
+}
+header.site:not(.scrolled) {
+  background: transparent;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  border-bottom: 0;
+}
+header.site.scrolled { background: var(--fw-cream); }
+header.site .dropdown, header.site nav.primary.open { background: var(--fw-cream); }
+header.site:not(.scrolled) :is(nav.primary a.link, nav.primary button.link, .mobile-toggle) { color: var(--nav-text); }
+header.site:not(.scrolled) nav.primary, header.site:not(.scrolled) .nav-cta .btn-chip {
+  background: var(--nav-glass);
+  border: 1px solid var(--nav-edge);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+}
+header.site:not(.scrolled) .nav-cta .btn-chip { color: var(--nav-text); }
+header.site:not(.scrolled) nav.primary:not(.open) .item:focus-within > .link,
+header.site:not(.scrolled) .nav-cta .btn-chip:hover { background: var(--nav-hover); color: var(--nav-text); }
+header.site:not(.scrolled) nav.primary.open { background: var(--fw-cream); border-color: rgba(10,27,61,.12); }
+header.site:not(.scrolled) nav.primary.open :is(a.link, button.link),
+header.site.scrolled :is(nav a, .nav-back) { color: var(--fw-navy); }
+header.site :is(a, button):focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+header.site.scrolled .nav-cta .btn-chip { background: var(--fw-gold, #F4B400); color: var(--fw-navy); }
+header.site.scrolled .nav-cta .btn-chip:hover { background: var(--fw-gold-hover, #E0A500); }
+
+/* Compact legacy headers have a breadcrumb and fewer navigation links. */
+header.site--compact:not(.scrolled) {
+  background: var(--nav-glass);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+}
+header.site--compact .nav :is(nav a, .nav-back) { color: var(--fw-navy); }
+
 /* Use the original transparent logo; recolor only its wordmark on dark surfaces. */
 .brand-logo {
   position: relative;
@@ -38,7 +98,7 @@ footer.site .brand-logo img {
 }
 
 /* The existing scroll handler switches the header back to navy and gold. */
-header#siteHeader:not(.scrolled) .brand-logo::after,
+header#siteHeader:not(.scrolled, .site--on-light) .brand-logo::after,
 footer.site .brand-logo::after {
   display: block;
 }
@@ -48,9 +108,19 @@ footer.site .brand-logo {
   margin-bottom: 16px;
 }
 
+details .answer a[href] {
+  color: var(--fw-navy);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+details .answer a[href]:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+
 /* Secondary actions share the homepage hero's outline and cyan hover glow. */
 .btn.btn-ghost {
-  --secondary-text: #0e0e0f;
+  --secondary-text: var(--fw-navy);
   --secondary-border: rgba(13,23,20,.16);
   --secondary-bg: transparent;
   --secondary-active-text: #07677c;

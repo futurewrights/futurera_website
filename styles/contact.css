@@ -1,0 +1,86 @@
+/* Contact page skin. The shared header and embedded form behavior stay intact. */
+.contact-page .page-hero {
+  padding: clamp(64px, 7vw, 96px) 0;
+  border: 0;
+  color: var(--fw-cream);
+}
+.contact-page main .container { max-width: calc(800px + 2 * var(--gutter)); }
+.contact-page .page-hero .eyebrow.gold {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 16px;
+  color: var(--fw-gold);
+  font-size: 12px;
+  letter-spacing: .12em;
+}
+.contact-page .page-hero .eyebrow.gold::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  flex: none;
+  border-radius: 50%;
+  background: currentColor;
+}
+.contact-page .page-hero h1 {
+  max-width: 16ch;
+  margin: 0 0 28px;
+  color: var(--fw-cream);
+  font-family: var(--fw-font-heading);
+  font-size: clamp(38px, 5.2vw, 68px);
+  font-weight: 600;
+  line-height: 1.08;
+  letter-spacing: -.035em;
+  text-wrap: balance;
+}
+.contact-page .page-hero .lede {
+  max-width: 72ch;
+  margin: 0 0 18px;
+  color: rgba(255, 254, 248, .85);
+  font-size: clamp(16px, 1.3vw, 18px);
+  line-height: 1.6;
+}
+.contact-page .page-hero .lede:last-child { margin-bottom: 0; }
+
+.contact-page .contact-section {
+  padding-block: clamp(64px, 7vw, 96px);
+}
+.contact-page .contact-wrap {
+  border: 1px solid var(--fw-card-border);
+  border-radius: var(--fw-card-radius);
+  background: var(--fw-cream);
+  box-shadow: 0 10px 32px rgba(10, 27, 61, .05);
+}
+.contact-page .contact-form-header {
+  display: grid;
+  place-items: center;
+  padding: clamp(18px, 3vw, 32px) 24px;
+  background: var(--fw-navy);
+  border-radius: inherit;
+  border-end-start-radius: 0;
+  border-end-end-radius: 0;
+  border-bottom: 3px solid var(--fw-gold);
+}
+.contact-page .contact-form-header .brand-logo { width: clamp(168px, 25vw, 240px); }
+.contact-page .contact-form-header img { display: block; width: 100%; }
+.contact-page .contact-form-header .brand-logo::after { display: block; background: var(--fw-cream); }
+.contact-page .contact-form-embed {
+  padding: clamp(12px, 2vw, 20px);
+  transition: min-height .4s ease;
+}
+.contact-page .contact-form-embed.submitted {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 500px;
+}
+.contact-page .contact-form-embed iframe {
+  display: block;
+  width: 100%;
+  border: 0;
+  transition: height .4s ease;
+}
+
+@media (max-width: 768px) {
+  .contact-page .page-hero { padding-block: 56px 64px; }
+}

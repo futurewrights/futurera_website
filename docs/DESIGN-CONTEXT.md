@@ -114,10 +114,111 @@ Newsletter, contact, social, secondary nav.
 
 # Part B — Implementation Status & Decisions
 
+### Current design updates (2026-12-09)
+
+- The homepage hero serves responsive WebP sizes of the original bootcamp photograph
+  (`home_page_hero.jpeg`), from 480px to 2304px wide. On mobile the photo appears above
+  the copy. The header scroll behavior is in `scripts/header-scroll.js`.
+- The hero has the shared grain overlay at .10 opacity on desktop and .08 on
+  mobile. Its dark scrim protects text contrast.
+- Homepage section surfaces follow navy hero and ticker, sand program details,
+  cream Why section, sand About section, magenta Summer showcase, sand FAQ,
+  spectrum closing invitation, sand newsletter, and navy footer. The closing
+  invitation shares its indigo, magenta and cyan gradient with the Team page.
+- The homepage closing invitation pairs its live copy with a transparent
+  abstract student illustration (`fw-think-build-lead-banner-v3.webp`) derived
+  from the Possibility Garden visual language. The Team closing banner uses the
+  folded-paper mentorship illustration (`fw-mentorship.webp`) on desktop.
+- The first Possibility Garden graphic now uses `fw-possibility-garden-abstract-v3.webp`:
+  its three abstract students have distinct hairstyles and varied warm skin
+  tones, consistent with the closing invitation illustration.
+- The March Bootcamp and Student Showcase closing banners pair a student’s pinwheel sketch with the working model (`fw-idea-to-life.webp`).
+- The Summer Bootcamp closing
+  banner uses the shared spectrum gradient and a small transparent folded-shape
+  motif (`fw-banner-motif.webp`). The full Garden illustration remains in the
+  homepage Why section, while the homepage CTA keeps its student illustration.
+- The homepage uses one 256×256 coarser WebP grain tile at
+  `assets/images/fw-grain.webp` (22,272 bytes). The tile sits behind content.
+  The old SVG source was restored with the other non-home files and is unused.
+- The March Bootcamp page now uses navy hero and footer; sand learning,
+  reflections, and completion sections; cream projects, curriculum, and FAQ;
+  a magenta student-work showcase; and the shared spectrum CTA. Its navigation,
+  copy, media, and links are unchanged. Page-specific styling is in
+  `styles/bootcamp-march.css`.
+- The Contact page uses the same navy hero, cream form section, cream card frame,
+  sand newsletter, navy footer, and shared grain. Its Google Form embed and
+  navigation are unchanged; the form's internal theme remains Google-controlled.
+  Page-specific styling is in `styles/contact.css`.
+- The shared `styles/site.css`, `styles/brand.css`, and `styles/footer.css` remain
+  unchanged. `styles/surfaces.css` supplies the shared surfaces and CTA treatment
+  to Home, Team, March Bootcamp, Contact, Summer Bootcamp, and Student Showcase.
+
+### Homepage — warm surface brief (2026-12-09)
+
+- The latest attached brief is applied to the homepage only, as explicitly requested
+  in chat. Other pages and shared `site.css`, `brand.css`, and `footer.css` are unchanged.
+- `styles/home.css` defines the new tokens once in `:root`, with homepage-scoped aliases
+  for shared components. Cream `#FFFEF8` and sand `#F4F1E8` replace the homepage's cool
+  lavender and off-white. Navy remains `#0A1B3D`; gold remains `#F4B400` with `#E0A500`
+  hover, `#856000` small text, and `#B07D00` large display emphasis.
+- Reusable navy, magenta, light and sand surface classes provide foreground and texture
+  roles. Hero, trust strip and footer are navy. Summer 2026 proof is the one magenta
+  section, using the prescribed berry/violet/plum gradients and midnight-to-indigo
+  foundation. Program details, the vision illustration, closing invitation and newsletter use sand;
+  the FAQ uses cream. Keeping the final CTA light is a deliberate choice.
+- Teal is limited to small accents on light surfaces; dark surfaces have no teal glow
+  or teal text. Headings use General Sans and retain all previous sizes. Body/UI is Inter.
+- Cards, illustrations and the showcase action have solid cream backing and a shared
+  corner-radius token. Existing abstract artwork and authentic proof imagery remain.
+- Hero location spacing and the two trust-strip comma gaps are fixed. Aside from those
+  small fixes, copy, links, section structure, video, forms and responsive sizes remain.
+- Verification: homepage CSS has no literal hex/RGB colors outside `:root`; legacy shared
+  styles retain their existing literals to avoid changing other pages. Token text pairs
+  pass AA (large display gold uses the large-text threshold). Sampling 40,401 points of
+  the magenta gradient, including worst-case grain, gives minimum body contrast 7.07:1;
+  a conservative navy glow bound gives 8.57:1. Browser and native preview were unavailable:
+  375/768/1440px responsive rules were reviewed, but rendered viewport checks remain pending.
+
+### Homepage — joyful, premium palette and texture (2026-12-09)
+
+- The client's latest direction uses four main brand colors for the homepage: midnight
+  navy `#0A1B3D`, FW gold `#F4B400`, cyan `#35C4D5`, and orchid magenta `#C64B9B`.
+  The former cool section shades and slate `#525A73` supported the palette as
+  neutrals. Indigo is no longer a separate UI token or brand accent; purple tones in
+  the existing illustration are tonal variation. This supersedes the earlier
+  three-color and lavender-surface rules. General Sans / Inter and button shape remain.
+- `styles/home.css` owns the homepage palette and layouts, replacing its inline style
+  block. Theme variables are scoped to `body.home`; other pages have not been migrated.
+- Hero: abstract navy/cyan color clouds with a restrained magenta edge and a
+  coarse, matte grain overlay with restrained contrast and 28% opacity, softened after
+  client feedback that the initial coarse treatment was too strong.
+  Student-work section uses navy/magenta with a restrained cyan glow.
+  `assets/images/fw-grain.svg` supplies the reusable texture on a decorative layer,
+  independently of foreground copy and controls.
+- Program details, FAQs and the mission/vision section formerly used a cool lavender-gray
+  backgrounds and soft-white cards, replacing the earlier cream at the client’s request. The closing invitation uses a light atmosphere; the footer uses navy.
+  Gold continues to identify primary actions. Deep gold `#856000` and deep teal
+  `#07677C` provide readable colored text on light surfaces.
+- The Possibility Garden illustration sits beside the mission/vision content:
+  young makers cultivate geometric blooms, representing ideas and capabilities growing.
+  The page loads the updated abstract v2 as a lazy 1200×800 WebP; source PNGs and
+  generation prompts are retained. Lighthouse imagery is not part of the concept.
+- Editorial illustrations share faceless geometric characters, simplified sculptural
+  forms, restrained shading, the FW palette, and softened matte grain. The Garden's
+  characters now match the abstract Idea Workshop; detailed portrait characters are
+  superseded. Keep this visual language consistent in future graphics.
+- Mission/vision uses equal-width columns with shared top and bottom edges and no
+  extra inner width limit. The right column has two equal-height cards; the illustration
+  anchors the bottom of the left column. Below 900px the introduction and illustration
+  fill one row, followed by side-by-side cards; below 560px the cards stack naturally.
+- Existing program details, navigation, student video, real student photography, FAQs,
+  application links and newsletter behavior are retained. Mobile layouts stack the
+  content and illustration naturally; the existing reduced-motion rules still apply.
+
 ### March 2027 application entry (2026-11)
 
-- The Apply page uses the course page’s navy gradient and subtle grid: introduction and
-  a gold Google Forms action on the left, with a white program-details card on the right
+- The Apply page uses the course page’s textured navy background with introduction and
+  a gold Google Forms action on the left, with a cream program-details card on the right
   (roughly 55/45). The hero uses the same 1180px content width as the course hero.
   Keep the back link above the gold label, with a white heading and light introductory text.
 - The details card matches the course information box’s radius, padding, gold icons and
@@ -125,8 +226,8 @@ Newsletter, contact, social, secondary nav.
   On phones the order is introduction, details, action, steps, policy links, footer.
 - Keep the shared navigation and footer. The header’s Start application button links
   directly to Google Forms. Omit the newsletter, promotional banner and full-height hero.
-- Below the hero, use a white background, a centred “What happens next” heading and three
-  pale step cards with gold number circles. Gold arrows connect the cards, pointing down
+- Below the hero, use a sand background, a centred “What happens next” heading and three
+  cream step cards with gold number circles. Gold arrows connect the cards, pointing down
   when they stack on smaller screens. Cards and the understated policy/contact strip
   share the course page’s 1080px card-grid width. Refund and privacy links open the relevant
   answers on the March course page, below the header.

@@ -36,8 +36,12 @@ footer.site h4 {
 }
 
 footer.site ul { margin: 0; padding: 0; list-style: none; }
-footer.site ul li { margin-bottom: 10px; }
+footer.site ul li { display: flex; align-items: center; min-height: 44px; }
 footer.site a {
+  display: inline-flex;
+  align-items: center;
+  min-width: 44px;
+  min-height: 44px;
   color: rgba(255,255,255,.85);
   text-decoration: none;
   transition: color 200ms cubic-bezier(.22,1,.36,1);
@@ -74,8 +78,6 @@ footer.site .foot-social-label {
 }
 footer.site .foot-social-links { display: flex; gap: 10px; }
 footer.site .foot-social-links a {
-  width: 36px;
-  height: 36px;
   display: grid;
   place-items: center;
   border-radius: 50%;
@@ -89,7 +91,7 @@ footer.site .foot-social-links a {
 footer.site .foot-social-links a:hover {
   background: #f4b400;
   border-color: #f4b400;
-  color: #0e0e0f;
+  color: var(--fw-navy);
 }
 footer.site .foot-social-links svg { width: 16px; height: 16px; }
 

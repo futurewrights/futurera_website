@@ -1,0 +1,172 @@
+/* Site-wide section rhythm. Loaded after page-specific styles. */
+:root {
+  --fw-navy: #0A1B3D;
+  --fw-gold: #F4B400;
+  --fw-gold-hover: #E0A500;
+  --fw-gold-text: #856000;
+  --fw-cyan: #35C4D5;
+  --fw-teal: #07677C;
+  --fw-cream: #FFFEF8;
+  --fw-sand: #F4F1E8;
+  --fw-card-border: rgba(10, 27, 61, .08);
+  --fw-indigo: #292640;
+  --fw-midnight: #303D69;
+  --fw-violet: #7135A3;
+  --fw-berry: #A51E65;
+  --fw-plum: #63345F;
+  --fw-ink-muted: #525A73;
+  --fw-font-heading: "General Sans", "Inter", sans-serif;
+  --fw-card-radius: 20px;
+}
+
+/* One cached raster tile for every section surface. The grain layer is
+   painted above the section background and below its content. */
+.fw-grain {
+  position: relative;
+  isolation: isolate;
+}
+.fw-grain::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background: url("../assets/images/fw-grain.webp") repeat;
+  background-size: 256px 256px;
+  mix-blend-mode: var(--fw-grain-blend, overlay);
+  opacity: var(--fw-grain-opacity, .10);
+}
+.fw-grain > .container {
+  position: relative;
+  z-index: 1;
+}
+.fw-grain:is(.fw-bg-navy, .cta-banner, .article-cta, .cta-band) { --fw-grain-opacity: .10; }
+section.fw-grain.fw-bg-magenta { --fw-grain-opacity: .11; }
+section.fw-grain:is(.fw-bg-sand, .fw-bg-cream) {
+  --fw-grain-opacity: .03;
+  --fw-grain-blend: multiply;
+}
+@media (max-width: 768px) {
+  .fw-grain:is(.fw-bg-navy, .cta-banner, .article-cta, .cta-band) { --fw-grain-opacity: .08; }
+  section.fw-grain.fw-bg-magenta { --fw-grain-opacity: .09; }
+  section.fw-grain:is(.fw-bg-sand, .fw-bg-cream) { --fw-grain-opacity: .02; }
+}
+section.fw-bg-navy,
+footer.fw-bg-navy {
+  background-color: var(--fw-navy) !important;
+}
+section.fw-bg-sand { background: var(--fw-sand) !important; }
+section.fw-bg-cream { background: var(--fw-cream) !important; }
+section.fw-bg-magenta {
+  background:
+    radial-gradient(60% 70% at 80% 30%, rgba(165, 30, 101, .55), transparent 70%),
+    radial-gradient(55% 60% at 15% 75%, rgba(113, 53, 163, .45), transparent 70%),
+    radial-gradient(50% 50% at 50% 100%, rgba(99, 52, 95, .40), transparent 75%),
+    linear-gradient(180deg, var(--fw-midnight), var(--fw-indigo) 35%, var(--fw-indigo)) !important;
+}
+
+/* One closing-banner treatment shared by the homepage and Team page. */
+.fw-cta-spectrum {
+  isolation: isolate;
+  background:
+    radial-gradient(ellipse 52% 110% at 82% 34%, color-mix(in srgb, var(--fw-berry) 50%, transparent), transparent 74%),
+    radial-gradient(ellipse 40% 85% at 7% 82%, color-mix(in srgb, var(--fw-cyan) 24%, transparent), transparent 72%),
+    radial-gradient(ellipse 60% 110% at 48% 100%, color-mix(in srgb, var(--fw-violet) 42%, transparent), transparent 76%),
+    linear-gradient(112deg, var(--fw-indigo), var(--fw-midnight) 58%, var(--fw-navy));
+}
+/* Hard light keeps light flecks visible in dark banner gradients. */
+.fw-grain:is(.cta-banner, .article-cta, .cta-band) { --fw-grain-blend: hard-light; }
+.fw-grain:is(.cta-banner, .article-cta, .cta-band)::after {
+  z-index: -1;
+  border-radius: inherit;
+}
+.fw-cta-spectrum > .cta-banner__inner { z-index: 2; }
+.fw-launch-art {
+  display: block;
+  height: auto;
+  max-width: 100%;
+  border-radius: var(--fw-card-radius);
+}
+.fw-cta-pinwheel .cta-banner__inner { align-items: center; gap: clamp(32px, 5vw, 80px); }
+.fw-cta-pinwheel .fw-launch-art { width: min(35%, 430px); }
+@media (max-width: 768px) {
+  .fw-cta-pinwheel .fw-launch-art { display: none; }
+}
+.fw-mentorship-art {
+  display: block;
+  width: min(40%, 480px);
+  height: auto;
+  flex: none;
+  border-radius: var(--fw-card-radius);
+}
+@media (max-width: 768px) {
+  .fw-mentorship-art { display: none; }
+}
+.fw-cta-motif::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background: url("../assets/images/fw-banner-motif.webp") 4% center / min(54vw, 740px) auto no-repeat;
+  opacity: .88;
+}
+@media (max-width: 768px) {
+  .fw-cta-motif::before { content: none; }
+}
+
+/* Cards keep their existing dimensions, corners and shadows. */
+section:is(.fw-bg-sand, .fw-bg-cream) :is(
+  .vm-card, .next-program__facts, .stat, .summer-showcase-card,
+  .faq-item
+) {
+  background-color: var(--fw-cream) !important;
+  border: 1px solid var(--fw-card-border) !important;
+}
+
+.newsletter-strip:is(.fw-bg-sand, .fw-bg-cream) {
+  border-top-color: transparent !important;
+}
+
+/* The homepage and Team page use the same sand newsletter and pill form. */
+:is(.home, .team-page, .march-page, .contact-page, .student-showcase) .newsletter-strip {
+  border-top: 0;
+  color: var(--fw-navy);
+}
+:is(.home, .team-page, .march-page, .contact-page, .student-showcase) .newsletter-text h3 {
+  color: var(--fw-navy);
+  font-family: var(--fw-font-heading);
+}
+:is(.home, .team-page, .march-page, .contact-page, .student-showcase) .newsletter-text p { color: var(--fw-ink-muted); }
+:is(.home, .team-page, .march-page, .contact-page, .student-showcase) .newsletter-form {
+  background: var(--fw-cream);
+  border: 1px solid var(--fw-card-border);
+  border-radius: var(--radius-pill);
+}
+:is(.home, .team-page, .march-page, .contact-page, .student-showcase) .newsletter-form:focus-within { border-color: var(--fw-navy); }
+:is(.home, .team-page, .march-page, .contact-page, .student-showcase) .newsletter-form input { color: var(--fw-navy); }
+:is(.home, .team-page, .march-page, .contact-page, .student-showcase) .newsletter-form button {
+  background: var(--fw-gold);
+  border-radius: var(--radius-pill);
+  color: var(--fw-navy);
+  font-weight: 600;
+}
+:is(.home, .team-page, .march-page, .contact-page, .student-showcase) .newsletter-form button:hover {
+  background: var(--fw-gold-hover);
+  color: var(--fw-navy);
+}
+:is(.home, .team-page, .march-page, .contact-page, .student-showcase) .newsletter-done { color: var(--fw-navy); }
+
+footer.site.fw-bg-navy { color: rgba(255, 254, 248, .82); }
+footer.site.fw-bg-navy h4,
+footer.site.fw-bg-navy a { color: var(--fw-cream); }
+footer.site.fw-bg-navy :is(.foot-brand p, .foot-social-label, .legal) {
+  color: rgba(255, 254, 248, .72);
+}
+footer.site.fw-bg-navy .legal { border-top-color: rgba(255, 254, 248, .18); }
+footer.site.fw-bg-navy a:hover { color: var(--fw-cream); text-decoration: underline; }
+footer.site.fw-bg-navy .foot-social-links a:hover {
+  background: var(--fw-gold);
+  border-color: var(--fw-gold);
+  color: var(--fw-navy);
+}
