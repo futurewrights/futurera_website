@@ -126,14 +126,15 @@ Newsletter, contact, social, secondary nav.
   spectrum closing invitation, sand newsletter, and navy footer. The closing
   invitation shares its indigo, magenta and cyan gradient with the Team page.
 - The homepage closing invitation pairs its live copy with a transparent
-  abstract student illustration (`fw-think-build-lead-banner-v2.webp`) derived
-  from the Possibility Garden visual language. The Team page keeps the clean
-  gradient version of the banner.
+  abstract student illustration (`fw-think-build-lead-banner-v3.webp`) derived
+  from the Possibility Garden visual language. The Team closing banner uses the
+  folded-paper mentorship illustration (`fw-mentorship.webp`) on desktop.
 - The first Possibility Garden graphic now uses `fw-possibility-garden-abstract-v3.webp`:
   its three abstract students have distinct hairstyles and varied warm skin
   tones, consistent with the closing invitation illustration.
-- The Team, March Bootcamp, Summer Bootcamp, and Student Showcase closing
-  banners use the shared spectrum gradient and a small transparent folded-shape
+- The March Bootcamp and Student Showcase closing banners pair a student’s pinwheel sketch with the working model (`fw-idea-to-life.webp`).
+- The Summer Bootcamp closing
+  banner uses the shared spectrum gradient and a small transparent folded-shape
   motif (`fw-banner-motif.webp`). The full Garden illustration remains in the
   homepage Why section, while the homepage CTA keeps its student illustration.
 - The homepage uses one 256×256 coarser WebP grain tile at

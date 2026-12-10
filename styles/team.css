@@ -116,7 +116,9 @@
 .team-page .team-card[data-member="7"] { order: 2; }
 .team-page .team-card[data-member="6"] .info-overlay h3 { font-size: 14px; }
 
-.team-page .cta-banner--team .cta-banner__inner { z-index: 2; }
+.team-page .cta-banner--team .cta-banner__inner { align-items: center; gap: clamp(48px, 6vw, 88px); }
+.team-page .cta-banner--team .fw-mentorship-art { width: min(36%, 440px); }
+.team-page .cta-banner--team .cta-banner__panel { min-width: 0; }
 .team-page .cta-banner--team .cta-banner__title {
   color: var(--fw-cream);
   font-family: var(--fw-font-heading);
@@ -150,7 +152,6 @@
 }
 
 @media (max-width: 768px) {
-  .team-page .cta-banner--team::before { content: none; }
   .team-page .cta-banner__panel { width: 100%; min-width: 0; }
   .team-page .page-hero { padding-block: 56px 64px; }
   .team-page .team-section { padding-block: 64px; }

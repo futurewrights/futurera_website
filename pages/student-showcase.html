@@ -95,6 +95,7 @@
     .showcase-note { max-width:720px; margin:var(--sp-6) auto 0; padding:14px 20px; border-radius:12px; background:#fff7e7; color:var(--navy); text-align:center; font-size:15px; font-weight:600; }
     @media (max-width:700px) { .builder-stats { flex-wrap:wrap; } }
     @media (max-width:430px) { .builder-stat { width:100%; } }
+    .student-showcase .cta-banner__title .gold-word { display: block; }
     .student-showcase .cta-banner .btn.btn-ghost {
       --secondary-text: var(--fw-cream);
       --secondary-active-text: var(--fw-cream);
@@ -103,9 +104,6 @@
     .student-showcase .cta-banner .btn.btn-ghost:is(:hover, :focus-visible, :active) {
       background: rgba(255,254,248,.1);
       box-shadow: 0 0 0 1px var(--fw-cream);
-    }
-    @media (max-width: 768px) {
-      .student-showcase .fw-cta-motif::before { content: none; }
     }
   </style>
 <link rel="stylesheet" href="../styles/footer.css">
@@ -154,8 +152,9 @@
   </div></section>
   <!-- FINAL CTA BANNER -->
   <section class="cta-banner-section">
-    <div class="cta-banner fw-cta-spectrum fw-cta-motif fw-grain">
+    <div class="cta-banner fw-cta-spectrum fw-cta-pinwheel fw-grain">
       <div class="cta-banner__inner">
+        <img class="fw-launch-art" src="../assets/images/fw-idea-to-life.webp" width="960" height="640" loading="lazy" decoding="async" alt="A mentor holds a pinwheel sketch while the student turns the crank on the matching cyan and magenta model.">
         <div class="cta-banner__panel">
           <h2 class="cta-banner__title">Help your child bring <span class="gold-word">an idea to life.</span></h2>
           <p class="cta-banner__lede">Give your child the guidance to build with AI, think critically, and create work they’re proud to share.</p>

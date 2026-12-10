@@ -81,6 +81,27 @@ section.fw-bg-magenta {
   border-radius: inherit;
 }
 .fw-cta-spectrum > .cta-banner__inner { z-index: 2; }
+.fw-launch-art {
+  display: block;
+  height: auto;
+  max-width: 100%;
+  border-radius: var(--fw-card-radius);
+}
+.fw-cta-pinwheel .cta-banner__inner { align-items: center; gap: clamp(32px, 5vw, 80px); }
+.fw-cta-pinwheel .fw-launch-art { width: min(35%, 430px); }
+@media (max-width: 768px) {
+  .fw-cta-pinwheel .fw-launch-art { display: none; }
+}
+.fw-mentorship-art {
+  display: block;
+  width: min(40%, 480px);
+  height: auto;
+  flex: none;
+  border-radius: var(--fw-card-radius);
+}
+@media (max-width: 768px) {
+  .fw-mentorship-art { display: none; }
+}
 .fw-cta-motif::before {
   content: "";
   position: absolute;
@@ -91,11 +112,7 @@ section.fw-bg-magenta {
   opacity: .88;
 }
 @media (max-width: 768px) {
-  .fw-cta-motif::before {
-    background-position: center 12%;
-    background-size: min(88vw, 520px) auto;
-    opacity: .24;
-  }
+  .fw-cta-motif::before { content: none; }
 }
 
 /* Cards keep their existing dimensions, corners and shadows. */
