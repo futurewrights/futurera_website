@@ -47,6 +47,7 @@
 }
 .team-page .team-grid { gap: 24px; }
 .team-page .photo-frame {
+  isolation: isolate;
   background: var(--fw-cream);
   border: 1px solid var(--fw-card-border);
   border-radius: var(--fw-card-radius);
@@ -57,7 +58,12 @@
   box-shadow: 0 14px 30px rgba(10, 27, 61, .10);
 }
 .team-page .photo-placeholder {
-  background: linear-gradient(160deg, var(--fw-cream), var(--fw-sand));
+  background: var(--fw-cream);
+}
+/* Neutralize the scanned paper tint so the graphite sits on the shared cream. */
+.team-page .photo-frame .photo {
+  filter: grayscale(1) brightness(1.13);
+  mix-blend-mode: multiply;
 }
 .team-page .info-overlay {
   background: rgba(255, 254, 248, .92);

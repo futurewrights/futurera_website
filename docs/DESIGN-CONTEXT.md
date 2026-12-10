@@ -216,8 +216,8 @@ Newsletter, contact, social, secondary nav.
 
 ### March 2027 application entry (2026-11)
 
-- The Apply page uses the course page’s navy gradient and subtle grid: introduction and
-  a gold Google Forms action on the left, with a white program-details card on the right
+- The Apply page uses the course page’s textured navy background with introduction and
+  a gold Google Forms action on the left, with a cream program-details card on the right
   (roughly 55/45). The hero uses the same 1180px content width as the course hero.
   Keep the back link above the gold label, with a white heading and light introductory text.
 - The details card matches the course information box’s radius, padding, gold icons and
@@ -225,8 +225,8 @@ Newsletter, contact, social, secondary nav.
   On phones the order is introduction, details, action, steps, policy links, footer.
 - Keep the shared navigation and footer. The header’s Start application button links
   directly to Google Forms. Omit the newsletter, promotional banner and full-height hero.
-- Below the hero, use a white background, a centred “What happens next” heading and three
-  pale step cards with gold number circles. Gold arrows connect the cards, pointing down
+- Below the hero, use a sand background, a centred “What happens next” heading and three
+  cream step cards with gold number circles. Gold arrows connect the cards, pointing down
   when they stack on smaller screens. Cards and the understated policy/contact strip
   share the course page’s 1080px card-grid width. Refund and privacy links open the relevant
   answers on the March course page, below the header.
