@@ -1,0 +1,154 @@
+/* March Bootcamp page skin. Keep the shared navigation and content layout. */
+.march-page main {
+  --ink: var(--fw-navy);
+  --ink-muted: var(--fw-ink-muted);
+  --ink-soft: var(--fw-ink-muted);
+  --bg: var(--fw-cream);
+  --surface: var(--fw-sand);
+  --surface-2: var(--fw-sand);
+  --line: var(--fw-card-border);
+  --brand-deep: var(--fw-navy);
+  --brand-deep-2: var(--fw-indigo);
+  --brand-accent: var(--fw-gold);
+  --brand-accent-2: var(--fw-gold-hover);
+  --navy: var(--fw-navy);
+  --gold-ink: var(--fw-gold-text);
+  --teal: var(--fw-teal);
+}
+.march-page main :is(h1, h2, h3, h4) { font-family: var(--fw-font-heading); }
+.march-page .page-hero { background: var(--fw-navy) !important; }
+.march-page .page-hero__bg .orb--gold { opacity: .16; }
+.march-page .page-hero__bg .orb--cyan {
+  background: radial-gradient(circle, var(--fw-violet), transparent 68%);
+  opacity: .18;
+}
+.march-page .page-hero__grid { opacity: .25; }
+.march-page .page-hero .eyebrow.gold {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--fw-gold);
+  font-size: 12px;
+  letter-spacing: .12em;
+}
+.march-page .page-hero .eyebrow.gold::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  flex: none;
+  border-radius: 50%;
+  background: currentColor;
+}
+.march-page .page-hero h1 {
+  color: var(--fw-cream);
+  font-size: clamp(38px, 5.2vw, 68px);
+  white-space: normal;
+}
+.march-page .page-hero :is(h1 em, .hero-subtitle, .lede strong) { color: var(--fw-cream); }
+.march-page .page-hero .lede { color: rgba(255, 254, 248, .85); }
+.march-page .page-hero .btn-primary,
+.march-page .cta-banner .btn-primary { background: var(--fw-gold); color: var(--fw-navy); }
+.march-page .page-hero .btn-primary:hover,
+.march-page .cta-banner .btn-primary:hover { background: var(--fw-gold-hover); color: var(--fw-navy); }
+.march-page .glance {
+  background: var(--fw-cream);
+  border: 1px solid var(--fw-card-border);
+  border-radius: var(--fw-card-radius);
+  box-shadow: 0 18px 48px rgba(0, 0, 0, .16);
+}
+.march-page .glance :is(h4, .glance__v) { color: var(--fw-navy); }
+.march-page .glance__k { color: var(--fw-ink-muted); }
+.march-page .glance__row > svg { color: var(--fw-gold-text); }
+.march-page .glance__row + .glance__row { border-top-color: var(--fw-card-border); }
+.march-page .placeholder-note { background: var(--fw-sand); color: var(--fw-ink-muted); }
+
+.march-page .lab-section { color: var(--fw-navy); }
+.march-page .lab-section--alt { border-color: var(--fw-card-border); }
+.march-page .lab-section h2,
+.march-page .lab-section .section-head h2 { color: var(--fw-navy); }
+.march-page .section-head p,
+.march-page .diff-card p,
+.march-page .project-examples__intro,
+.march-page .completion-copy p,
+.march-page .day-row__body p,
+.march-page .instructor-info p { color: var(--fw-ink-muted); }
+.march-page .section-head p a,
+.march-page .faq-item .answer a { color: var(--fw-teal); }
+.march-page .lab-section .eyebrow.gold { color: var(--fw-gold-text); }
+.march-page .team-link-actions .btn-ghost {
+  --secondary-text: var(--fw-navy);
+  --secondary-active-text: var(--fw-navy);
+  --secondary-border: color-mix(in srgb, var(--fw-navy) 24%, transparent);
+}
+.march-page .team-link-actions .btn-ghost:is(:hover, :focus-visible, :active) {
+  background: color-mix(in srgb, var(--fw-navy) 4%, transparent);
+  box-shadow: 0 0 0 1px var(--fw-navy);
+}
+
+.march-page :is(
+  .diff-card, .project-card, .student-reflection:not(.student-reflection--featured),
+  .weeks .week-col, .instructor-card, .faq-item, .showcase-sample
+) {
+  background: var(--fw-cream);
+  border: 1px solid var(--fw-card-border);
+  border-radius: var(--fw-card-radius);
+}
+.march-page .project-card { border-top: 3px solid var(--project-accent); }
+.march-page .project-card .project-card__options { background: var(--fw-sand); }
+.march-page .project-card .project-card__choice,
+.march-page .completion-outcome + .completion-outcome { border-top-color: var(--fw-card-border); }
+.march-page .student-reflection--featured {
+  background: var(--fw-navy);
+  border-color: var(--fw-navy);
+  color: var(--fw-cream);
+}
+.march-page .student-reflection--featured .student-reflection__meta { color: rgba(255, 254, 248, .8); }
+.march-page .week-head { background: var(--fw-navy); color: var(--fw-cream); }
+.march-page .day-row + .day-row { border-top-color: var(--fw-card-border); }
+.march-page .day-row__num { background: var(--fw-sand); color: var(--fw-navy); }
+.march-page .instructor-photo-frame { background: var(--fw-sand); border-color: var(--fw-card-border); }
+.march-page .instructor-photo-placeholder {
+  background: linear-gradient(135deg, var(--fw-sand), var(--fw-cream));
+}
+.march-page .instructor-role { color: var(--fw-gold-text); }
+.march-page .completion-certificate img { border-color: var(--fw-card-border); }
+.march-page .completion-outcome h3 svg { color: var(--fw-teal); }
+.march-page .faq-item[open] { border-color: var(--fw-navy); }
+.march-page .faq-item summary,
+.march-page .faq-item .answer strong { color: var(--fw-navy); }
+.march-page .faq-item summary::after { color: var(--fw-navy); }
+
+/* Student proof is the page's one magenta showcase surface. */
+.march-page #summer-showcase { color: var(--fw-cream); }
+.march-page #summer-showcase .section-head h2 { color: var(--fw-cream); }
+.march-page #summer-showcase .section-head p,
+.march-page #summer-showcase .student-work-video figcaption { color: rgba(255, 254, 248, .85); }
+.march-page #summer-showcase .eyebrow.gold { color: var(--fw-gold); }
+.march-page #summer-showcase .showcase-sample { color: var(--fw-navy); }
+.march-page #summer-showcase .showcase-sample :is(h3, .showcase-sample__link) { color: var(--fw-navy); }
+.march-page #summer-showcase .showcase-sample p { color: var(--fw-ink-muted); }
+
+.march-page main :is(.page-hero, #summer-showcase, .cta-banner) .btn.btn-ghost {
+  --secondary-text: var(--fw-cream);
+  --secondary-border: rgba(255, 254, 248, .4);
+  --secondary-bg: rgba(255, 254, 248, .03);
+  --secondary-active-text: var(--fw-cream);
+}
+.march-page main :is(.page-hero, #summer-showcase, .cta-banner) .btn.btn-ghost:is(:hover, :focus-visible, :active) {
+  background: rgba(255, 254, 248, .1);
+  box-shadow: 0 0 0 1px var(--fw-cream);
+}
+.march-page main :is(.page-hero, #summer-showcase, .cta-banner) :is(a, button):focus-visible {
+  outline: 2px solid var(--fw-cream);
+  outline-offset: 3px;
+}
+.march-page .cta-banner__title,
+.march-page .cta-banner__program,
+.march-page .cta-banner__lede strong { color: var(--fw-cream); }
+.march-page .cta-banner .gold-word { color: var(--fw-gold); }
+.march-page .cta-banner__lede,
+.march-page .cta-banner__contact { color: rgba(255, 254, 248, .85); }
+
+@media (max-width: 600px) {
+  .march-page .page-hero h1 { font-size: clamp(34px, 8.5vw, 46px); }
+}

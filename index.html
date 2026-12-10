@@ -62,9 +62,12 @@
   <!-- HERO -->
   <section class="fw-bg-navy fw-hero fw-surface-navy fw-grain">
     <div class="fw-hero__media">
-      <img class="fw-hero__bgimg" src="assets/images/home_page_hero.jpeg"
-           width="6000" height="4000" fetchpriority="high"
-           alt="A student building a project on a laptop during a Future Wrights AI bootcamp">
+      <picture>
+        <source media="(max-width: 768px)" srcset="assets/images/home-hero-mobile.webp" type="image/webp">
+        <img class="fw-hero__bgimg" src="assets/images/home_page_hero.jpeg"
+             width="6000" height="4000" fetchpriority="high"
+             alt="A student building a project on a laptop during a Future Wrights AI bootcamp">
+      </picture>
       <div class="fw-hero__scrim" aria-hidden="true"></div>
     </div>
     <div class="container fw-hero__inner">
@@ -190,7 +193,7 @@
           <h2>Filling the <span class="vm-grad">gap</span> between school and the <span class="vm-grad">future.</span></h2>
           <p class="vm-sub">We prepare high school students not just to keep up with AI, but to <strong>think, create, and lead with it—ethically and confidently.</strong></p>
           <figure class="vm-garden">
-            <img src="assets/images/fw-possibility-garden-abstract-v2.webp" width="1200" height="800" loading="lazy" decoding="async" alt="Abstract young makers nurture a garden of cyan, indigo, and magenta geometric blooms, turning small golden ideas into new possibilities.">
+            <img src="assets/images/fw-possibility-garden-abstract-v3.webp" width="1536" height="1024" loading="lazy" decoding="async" alt="Three abstract young makers nurture a garden of cyan, indigo, and magenta geometric blooms, turning small golden ideas into new possibilities.">
           </figure>
         </div>
 
@@ -334,9 +337,10 @@
   </div>
 
   <!-- FINAL CTA BANNER -->
-  <section class="fw-grain fw-bg-sand cta-banner-section fw-surface-light">
-    <div class="cta-banner fw-surface-light">
+  <section class="fw-bg-navy cta-banner-section">
+    <div class="cta-banner fw-cta-spectrum">
       <div class="cta-banner__inner">
+        <img class="cta-banner__art" src="assets/images/fw-think-build-lead-banner-v2.webp" width="1756" height="895" loading="lazy" decoding="async" alt="Three abstract students build an indigo invention from a golden idea.">
         <div class="cta-banner__panel">
           <h2 class="cta-banner__title">
             <span class="cta-banner__title-line">Help your child <span class="gold-word">create</span></span>

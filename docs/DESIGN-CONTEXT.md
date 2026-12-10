@@ -114,7 +114,7 @@ Newsletter, contact, social, secondary nav.
 
 # Part B — Implementation Status & Decisions
 
-### Homepage-only updates (2026-12-09)
+### Current design updates (2026-12-09)
 
 - The homepage hero serves the original bootcamp photograph
   (`home_page_hero.jpeg`) at every viewport. On mobile the photo appears above
@@ -123,12 +123,34 @@ Newsletter, contact, social, secondary nav.
   mobile. Its dark scrim protects text contrast.
 - Homepage section surfaces follow navy hero and ticker, sand program details,
   cream Why section, sand About section, magenta Summer showcase, cream FAQ,
-  sand closing invitation and newsletter, and navy footer.
+  spectrum closing invitation, sand newsletter, and navy footer. The closing
+  invitation shares its indigo, magenta and cyan gradient with the Team page.
+- The homepage closing invitation pairs its live copy with a transparent
+  abstract student illustration (`fw-think-build-lead-banner-v2.webp`) derived
+  from the Possibility Garden visual language. The Team page keeps the clean
+  gradient version of the banner.
+- The first Possibility Garden graphic now uses `fw-possibility-garden-abstract-v3.webp`:
+  its three abstract students have distinct hairstyles and varied warm skin
+  tones, consistent with the closing invitation illustration.
+- The Team, March Bootcamp, Summer Bootcamp, and Student Showcase closing
+  banners use the shared spectrum gradient and a small transparent folded-shape
+  motif (`fw-banner-motif.webp`). The full Garden illustration remains in the
+  homepage Why section, while the homepage CTA keeps its student illustration.
 - The homepage uses one 256×256 coarser WebP grain tile at
   `assets/images/fw-grain.webp` (22,272 bytes). The tile sits behind content.
   The old SVG source was restored with the other non-home files and is unused.
-- All secondary pages and the shared `styles/site.css` are restored to the
-  committed version. `styles/surfaces.css` is loaded only by the homepage.
+- The March Bootcamp page now uses navy hero and footer; sand learning,
+  reflections, and completion sections; cream projects, curriculum, and FAQ;
+  a magenta student-work showcase; and the shared spectrum CTA. Its navigation,
+  copy, media, and links are unchanged. Page-specific styling is in
+  `styles/bootcamp-march.css`.
+- The Contact page uses the same navy hero, cream form section, cream card frame,
+  sand newsletter, navy footer, and shared grain. Its Google Form embed and
+  navigation are unchanged; the form's internal theme remains Google-controlled.
+  Page-specific styling is in `styles/contact.css`.
+- The shared `styles/site.css`, `styles/brand.css`, and `styles/footer.css` remain
+  unchanged. `styles/surfaces.css` supplies the shared surfaces and CTA treatment
+  to Home, Team, March Bootcamp, Contact, Summer Bootcamp, and Student Showcase.
 
 ### Homepage — warm surface brief (2026-12-09)
 
